@@ -1,4 +1,7 @@
 <?php
+
+//use Mpdf\Mpdf;
+
 session_start();
 include("config.php");
 require_once __DIR__ . '/vendor/autoload.php';
@@ -24,155 +27,137 @@ ob_start();
 				while($row = $back->fetch()){
 					if($_GET['model'] == 1){
 						?>
-			<div style="float:left;width:355px;height:300px;margin:0px 10px;margin-bottom:10px;border:2px solid #242424;">
-				<table style="width:100%;border-bottom:2px solid #242424;border-spacing:0px;border-collapse:collapse;">
-					<tr>
-						<td style="width:50%;padding:5px 10px;font-family:'Arial';font-size:9px;text-align:left;">
-							<h1><?php echo $settings['appname'];?></h1>
-						</td>
-						<td style="width:50%;padding:5px 10px;font-family:'Arial';font-size:9px;text-align:right;">
-							<?php
-							if($settings['logo'] != ""){
-								?>
-							<img src="uploads/<?php echo $settings['logo'];?>" height="40px" />
-								<?php
-							}
-							?>
-						</td>
-					</tr>
-				</table>
-				<table style="border-spacing:0px;border-collapse:collapse;">
-					<tr>
-						<td style="width:65%;padding:10px;font-family:'Arial';font-size:10px;border-right:2px solid #242424;border-bottom:2px solid #242424;">
-							<p style="margin:0px;padding:0px;font-weight:bold;"><?php echo $row['code'];?></p>
-							<p style="margin:0px;padding:0px;"><?php echo $row['fullname'];?></p>
-							<p style="margin:0px;padding:0px;"><?php echo $row['phone'];?></p>
-							<p style="margin:0px;padding:0px;"><?php echo substr($row['address'],0,100);?></p>
-							<p style="margin:0px;padding:0px;font-weight:bold;"><?php echo $row['city'];?></p>
-							<p style="margin:0px;padding:0px;"><b>Date d'envoi: </b><?php echo date("d/m/Y");?></p>
-							<table style="margin-top:10px;font-family:'Arial';font-size:11px;border-spacing:0px;border-collapse:collapse;">
-								<tr>
-									<td style="width:16px;height:16px;text-align:center;border:1px solid #242424;"><?php echo ($row['openpackage'] == "1")?"&#10003;":"";?></td>
-									<td style="padding:0px 20px 0px 5px;">Ouvrir le colis</td>
-									<td style="width:16px;height:16px;text-align:center;border:1px solid #242424;"><?php echo ($row['echange'] == "1")?"&#10003;":"";?></td>
-									<td style="padding:0px 0px 0px 5px;">Change</td>
-								</tr>
-							</table>
-						</td>
-						<td style="width:35%;paddin-top:10px;font-family:'Arial';font-size:9px;text-align:center;border-bottom:2px solid #242424;">
-							<?php
-								$text = $row['code'];
-								$folder = "images/";
-								$file_name = $row['code'].".png";
-								$file_name=$folder.$file_name;
-								QRcode::png($text,$file_name);
-								echo"<img src='".$file_name."' width='120' height='120'>";
-							?>							
-						</td>
-					</tr>
-				</table>
-				<table style="width:100%;border-spacing:0px;border-collapse:collapse;">
-					<tr valign="top">
-						<td style="width:50%;padding:5px 10px;border-right:2px solid #242424;" valign="top">
-							<table style="width:100%;font-family:'Arial';font-size:11px;border-spacing:0px;border-collapse:collapse;">
-								<tr>
-									<td style="height:15px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">Produit</td>
-									<td style="width:30px;height:15px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">Qté</td>
-								</tr>
-								<tr>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;">
-										<?php
-										$products = explode(",",$row['product']);
-										if(preg_match("#^[0-9]+(,[0-9]+)*$#",$row['product'])){
-											$qtys = explode(",",$row['qty']);
-											for($i=0;$i<count($products);$i++){
-												$back1 = $bdd->query("SELECT * FROM stocks WHERE id='".$products[$i]."'");
-												$row1 = $back1->fetch();
-												echo $row1['title']."<br />";
-											}
-										}
-										else{
-											echo $row['product'];
-										}
-										?>									
-									</td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;">
-										<?php
-										if(preg_match("#^[0-9]+(,[0-9]+)*$#",$row['product'])){
-											$qtys = explode(",",$row['qty']);
-											for($i=0;$i<count($products);$i++){
-												echo $qtys[$i]."<br />";
-											}
-										}
-										?>									
-									</td>
-								</tr>
-								<tr>
-									<td colspan="2" style="padding-top:10px;font-size:14px;font-weight:bold;text-align:right;">CRBT: <?php echo $row['price'];?>DH</td>
-								</tr>
-							</table>
-						</td>
-						<td style="width:50%;padding:5px 10px;">
-							<table style="width:100%;font-family:'Arial';font-size:11px;border-spacing:0px;border-collapse:collapse;">
-								<tr>
-									<td style="height:15px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">PR</td>
-									<td style="height:15px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">IN</td>
-									<td style="height:15px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">RP</td>
-									<td style="height:15px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">AN</td>
-									<td style="height:15px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">RF</td>
-								</tr>
-								<tr>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-								</tr>
-								<tr>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-								</tr>
-								<tr>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-								</tr>
-								<tr>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-								</tr>
-								<tr>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-									<td style="height:15px;padding:0px 3px;border:1px solid #242424;"></td>
-								</tr>
-							</table>
-						</td>
-					</tr>
-				</table>
-				<table style="width:100%;font-family:'Arial';font-size:9px;border-spacing:0px;border-collapse:collapse;">
-					<tr>
-						<td style="padding:3px 10px;border-top:2px solid #242424;">
-							<?php
-							$back1 = $bdd->query("SELECT store,phone FROM users WHERE type='client' AND id='".$row['client']."'");
-							$row1 = $back1->fetch();
-							?>
-							<b><?php echo ucfirst(strtoupper($row1['store']));?></b> vous remercie pour votre confiance, Pour plus d'information veuillez nous appeler sur le numéro de service aprés vente: <strong><?php echo $row1['phone'];?></strong>
-						</td>
-					</tr>
-				</table>
-			</div>		
-						<?php
+                        <div style="float:left;width:355px;height:auto;margin:0px 10px;margin-bottom:10px;border:2px solid #242424;padding:15px;">
+                            <!-- Header Section -->
+                            <table style="width:100%;border-bottom:2px solid #242424;border-spacing:0px;border-collapse:collapse;">
+                                <tr>
+                                    <td style="width:50%;padding:5px 10px;font-family:'Arial';font-size:12px;text-align:left;">
+                                        <h1 style="margin:0;"><?php echo $settings['appname'];?></h1>
+                                    </td>
+                                    <td style="width:50%;padding:5px 10px;font-family:'Arial';font-size:12px;text-align:right;">
+                                        <?php if($settings['logo'] != ""): ?>
+                                            <img src="uploads/<?php echo $settings['logo'];?>" height="40px" />
+                                        <?php endif; ?>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Client Information Section -->
+                            <table style="width:100%;border-spacing:0px;border-collapse:collapse;">
+                                <tr>
+                                    <td style="width:65%;padding:10px;font-family:'Arial';font-size:12px;border-right:2px solid #242424;border-bottom:2px solid #242424;">
+                                        <p style="margin:0;padding:0px;font-weight:bold;"><?php echo $row['code'];?></p>
+                                        <p style="margin:0;padding:0px;"><?php echo $row['fullname'];?></p>
+                                        <p style="margin:0;padding:0px;"><?php echo $row['phone'];?></p>
+                                        <p style="margin:0;padding:0px;"><?php echo substr($row['address'], 0, 100);?></p>
+                                        <p style="margin:0;padding:0px;font-weight:bold;"><?php echo $row['city'];?></p>
+                                        <p style="margin:0;padding:0px;"><b>Date d'envoi:</b> <?php echo date("d/m/Y");?></p>
+
+                                        <!-- Checkbox Section -->
+                                        <table style="margin-top:10px;font-family:'Arial';font-size:12px;border-spacing:0px;border-collapse:collapse;">
+                                            <tr>
+                                                <td style="width:16px;height:16px;text-align:center;border:1px solid #242424;"><?php echo ($row['openpackage'] == "1") ? "&#10003;" : "";?></td>
+                                                <td style="padding:0px 20px 0px 5px;">Ouvrir le colis</td>
+                                                <td style="width:16px;height:16px;text-align:center;border:1px solid #242424;"><?php echo ($row['echange'] == "1") ? "&#10003;" : "";?></td>
+                                                <td style="padding:0px 0px 0px 5px;">Change</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+
+                                    <!-- QR Code Section -->
+                                    <td style="width:35%;padding-top:10px;font-family:'Arial';font-size:12px;text-align:center;border-bottom:2px solid #242424;">
+                                        <?php
+                                        $text = $row['code'];
+                                        $folder = "images/";
+                                        $file_name = $row['code'].".png";
+                                        $file_name = $folder . $file_name;
+                                        QRcode::png($text, $file_name);
+                                        echo "<img src='".$file_name."' width='120' height='120'>";
+                                        ?>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Product and Pricing Section -->
+                            <table style="width:100%;border-spacing:0px;border-collapse:collapse;">
+                                <tr valign="top">
+                                    <!-- Product Details -->
+                                    <td style="width:50%;padding:10px;font-family:'Arial';font-size:12px;border-right:2px solid #242424;" valign="top">
+                                        <table style="width:100%;font-family:'Arial';font-size:12px;border-spacing:0px;border-collapse:collapse;">
+                                            <tr>
+                                                <td style="height:30px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">Produit</td>
+                                                <td style="width:30px;height:30px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">Qté</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height:30px;padding:0px 3px;border:1px solid #242424;">
+                                                    <?php
+                                                    $products = explode(",", $row['product']);
+                                                    if (preg_match("#^[0-9]+(,[0-9]+)*$#", $row['product'])) {
+                                                        $qtys = explode(",", $row['qty']);
+                                                        for ($i = 0; $i < count($products); $i++) {
+                                                            $back1 = $bdd->query("SELECT * FROM stocks WHERE id='".$products[$i]."'");
+                                                            $row1 = $back1->fetch();
+                                                            echo $row1['title']."<br />";
+                                                        }
+                                                    } else {
+                                                        echo $row['product'];
+                                                    }
+                                                    ?>
+                                                </td>
+                                                <td style="height:30px;padding:0px 3px;border:1px solid #242424;">
+                                                    <?php
+                                                    if (preg_match("#^[0-9]+(,[0-9]+)*$#", $row['product'])) {
+                                                        $qtys = explode(",", $row['qty']);
+                                                        for ($i = 0; $i < count($products); $i++) {
+                                                            echo $qtys[$i]."<br />";
+                                                        }
+                                                    }
+                                                    ?>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="2" style="padding-top:10px;font-size:14px;font-weight:bold;text-align:right;">CRBT: <?php echo $row['price'];?>DH</td>
+                                            </tr>
+                                        </table>
+                                    </td>
+
+                                    <!-- Additional Info Section -->
+                                    <td style="width:50%;padding:10px;">
+                                        <table style="width:100%;font-family:'Arial';font-size:12px;border-spacing:0px;border-collapse:collapse;">
+                                            <tr>
+                                                <td style="height:30px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">PR</td>
+                                                <td style="height:30px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">IN</td>
+                                                <td style="height:30px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">RP</td>
+                                                <td style="height:30px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">AN</td>
+                                                <td style="height:30px;padding:0px 3px;font-weight:bold;text-align:center;border:1px solid #242424;">RF</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="height:30px;padding:0px 3px;border:1px solid #242424;"></td>
+                                                <td style="height:30px;padding:0px 3px;border:1px solid #242424;"></td>
+                                                <td style="height:30px;padding:0px 3px;border:1px solid #242424;"></td>
+                                                <td style="height:30px;padding:0px 3px;border:1px solid #242424;"></td>
+                                                <td style="height:30px;padding:0px 3px;border:1px solid #242424;"></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <!-- Footer Section -->
+                            <table style="width:100%;font-family:'Arial';font-size:12px;border-spacing:0px;border-collapse:collapse;">
+                                <tr>
+                                    <td style="padding:15px 10px;border-top:2px solid #242424;">
+                                        <?php
+                                        $back1 = $bdd->query("SELECT store,phone FROM users WHERE type='client' AND id='".$row['client']."'");
+                                        $row1 = $back1->fetch();
+                                        ?>
+                                        <b><?php echo ucfirst(strtoupper($row1['store']));?></b> vous remercie pour votre confiance. Pour plus d'informations, veuillez nous appeler sur le numéro de service après-vente: <strong><?php echo $row1['phone'];?></strong>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <?php
 					}
 					elseif($_GET['model'] == 2){
 						?>
@@ -189,7 +174,7 @@ ob_start();
 							<img src="uploads/<?php echo $settings['logo'];?>" height="60px" />
 								<?php
 							}
-							?>						
+							?>
 						</td>
 					</tr>
 				</table>
@@ -243,7 +228,7 @@ ob_start();
 						$generator = new \Picqer\Barcode\BarcodeGeneratorJPG();
 						echo '<img src="data:image/jpeg;base64,' . base64_encode($generator->getBarcode($code, $generator::TYPE_CODE_128)) . '" style="width:260px;height:60px;margin:10px auto 5px;"><br />';
 						echo $code;
-						?>			
+						?>
 					</td>
 					<td style="width:20%;padding:10px;font-family:'Arial';text-align:center;">
 						<?php
@@ -253,7 +238,7 @@ ob_start();
 						$file_name=$folder.$file_name;
 						QRcode::png($text,$file_name);
 						echo"<img src='".$file_name."' width='100' height='100'>";
-						?>							
+						?>
 					</td>
 				</tr>
 			</table>
@@ -474,9 +459,9 @@ ob_start();
 <?php	
 $content = ob_get_clean();
 $content = mb_convert_encoding($content, 'UTF-8', 'UTF-8');
-$mpdf = new \mPDF();
-$mpdf->autoScriptToLang = true;
-$mpdf->autoLangToFont = true;
+$mpdf = new Mpdf\Mpdf(['autoScriptToLang' => true,'autoLangToFont' => true]);
+//$mpdf->autoScriptToLang = true;
+//$mpdf->autoLangToFont = true;
 $mpdf->WriteHTML($content);
 $mpdf->output(date("d-m-Y").'-TICKETS.pdf','D');
 ?>

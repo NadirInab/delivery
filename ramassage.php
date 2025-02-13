@@ -512,7 +512,6 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 										<div class="lx-submit lx-g1 lx-pb-0">
 											<input type="hidden" name="id" value="0" />
 											<a href="javascript:;" class="lx-print-bl-client">Enregistrer</a>
-                                            <button type="submit">submit</button>>
 										</div>
 									</form>
 								</div>

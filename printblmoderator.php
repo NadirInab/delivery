@@ -6,6 +6,8 @@ require_once __DIR__ . '/vendor/autoload.php';
 ob_start();
 $ids = explode(",",$_GET['tid']);
 $back = $bdd->query("SELECT code,dateadd FROM bls WHERE dlm='".$_GET['dlm']."' AND cmds='".$_GET['tid']."'");
+$row = $back->fetch();
+//dumper($row);
 if($back->rowCount() == 0){
 	$date = date('d/m/Y');
 	$bl = 'BL-'.date('dmY').'-'.date('His');

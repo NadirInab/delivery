@@ -892,9 +892,13 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 
 			if($_POST['action'] == "addclient"){
 				$back = $bdd->query("SELECT id FROM users WHERE email='".$_POST['email']."'");
+//                dumper($back);
+                echo "Hola here" ;
+//                die() ;
 				if($back->rowCount() == 0){				
 					if($_POST['id'] == "0"){
-						$req = $bdd->prepare("INSERT INTO users(id,fullname,picture,email,password,phone,sav,city,cin,store,bank,rib,stockout,type,roles,active,datesignup,trash) VALUES ('0','".sanitize_vars($_POST['fullname'])."','avatar.png','".sanitize_vars($_POST['email'])."','".sanitize_vars($_POST['password'])."','".sanitize_vars($_POST['phone'])."','".sanitize_vars($_POST['sav'])."','".sanitize_vars($_POST['city'])."','".sanitize_vars($_POST['cin'])."','".sanitize_vars($_POST['store'])."','".sanitize_vars($_POST['bank'])."','".sanitize_vars($_POST['rib'])."','".sanitize_vars($_POST['stockout'])."','client','','on','".time()."','1')");
+						$req = $bdd->prepare("INSERT INTO users(id,upuser,fullname,picture,email,password,phone,sav,city,cin,store,bank,rib,stockout,emailstockout,type,roles,active,datesignup,trash)
+                    VALUES ('0',1,'".sanitize_vars($_POST['fullname'])."','avatar.png','".sanitize_vars($_POST['email'])."','".sanitize_vars($_POST['password'])."','".sanitize_vars($_POST['phone'])."','".sanitize_vars($_POST['sav'])."','".sanitize_vars($_POST['city'])."','".sanitize_vars($_POST['cin'])."','".sanitize_vars($_POST['store'])."','".sanitize_vars($_POST['bank'])."','".sanitize_vars($_POST['rib'])."','".sanitize_vars($_POST['stockout'])."','test','client','','on','".time()."','1')");
 						$req->execute();
 					}
 					else{
@@ -955,7 +959,7 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 						$req .= " AND (store LIKE '%".sanitize_vars($_POST['keyword'])."%' OR fullname LIKE '%".sanitize_vars($_POST['keyword'])."%' OR phone LIKE '%".sanitize_vars($_POST['keyword'])."%' OR email LIKE '%".sanitize_vars($_POST['keyword'])."%' OR city LIKE '%".sanitize_vars($_POST['keyword'])."%' OR cin LIKE '%".sanitize_vars($_POST['keyword'])."%' OR store LIKE '%".sanitize_vars($_POST['keyword'])."%' OR bank LIKE '%".sanitize_vars($_POST['keyword'])."%')";
 					}
 					if($_POST['active'] != ""){
-						$req .= " active='".$_POST['active']."'";
+						$req .= " AND active='".$_POST['active']."'";
 					}
 					if($_POST['sortby'] != ""){
 						$req .= " ORDER BY ".$_POST['sortby'];
@@ -1044,6 +1048,7 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 				$back = $bdd->query("SELECT id FROM users WHERE email='".$_POST['email']."'");
 				if($back->rowCount() == 0){				
 					if($_POST['id'] == "0"){
+                        dumper($_SESSION);
 						$req = $bdd->prepare("INSERT INTO users(id,upuser,fullname,picture,email,password,phone,sav,city,cin,store,bank,rib,stockout,type,roles,active,datesignup,trash) VALUES ('0','".$_SESSION['id']."','".sanitize_vars($_POST['fullname'])."','avatar.png','".sanitize_vars($_POST['email'])."','".sanitize_vars($_POST['password'])."','".sanitize_vars($_POST['phone'])."','','','','','','','','worker','','on','".time()."','1')");
 						$req->execute();
 					}
@@ -1998,123 +2003,319 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 				}
 			}
 
-			if($_POST['action'] == "addcommand"){
-				if($_POST['id'] == "0"){
-					$rand = '';
-					if($_POST['code'] != ""){
-						$back = $bdd->query("SELECT fullname FROM users WHERE id='".$_POST['client']."' AND trash='1'");
-						$row = $back->fetch();
-						$rand = strtoupper(substr($row['fullname'],0,5))."-".$_POST['code'];
-					}
-					else{
-						do{
-							$rand = $settings['cmdprefix'].'-'.gmdate('dmY').'-'.random();
-							$back = $bdd->query("SELECT id FROM commands WHERE code='".$rand."'");
-						}
-						while($back->rowCount() != 0);						
-					}
-					if($_POST['change'] == "1"){
-						$rand = "CHANGE-".$rand;
-					}
-					$note = "";
-					if($_POST['note'] != ""){
-						$note = "<b>Client: </b>".sanitize_vars($_POST['note'])."<br />";
-					}
-					$req = $bdd->prepare("INSERT INTO commands(id,code,product,qty,dlm,client,clientname,clientphone,fullname,phone,address,city,price,state,datereported,note,collected,invoiced,invoiceddlm,treated,archived,echange,openpackage,dateadd,dateupdate,trash) 
-					VALUES ('0','".$rand."','".sanitize_vars(substr($_POST['product'],1))."','".sanitize_vars(substr($_POST['qty'],1))."','0','".$_POST['client']."','".sanitize_vars($_POST['clientname'])."','".sanitize_vars($_POST['clientphone'])."','".sanitize_vars($_POST['fullname'])."','".sanitize_vars($_POST['phone'])."','".sanitize_vars($_POST['address'])."','".sanitize_vars($_POST['city'])."','".sanitize_vars($_POST['price'])."','Ajouté','','".$note."','off','off','off','off','0','".sanitize_vars($_POST['change'])."','".sanitize_vars($_POST['openpackage'])."','".time()."','".time()."','1')");
-					$req->execute();
-					$req = $bdd->prepare("INSERT INTO commandshistory(id,command,state,agent,dateadd) VALUES ('0','".$rand."','Ajouté','".$_SESSION['fullname']."','".time()."')");
-					$req->execute();
-				}
-				else{
-					$back = $bdd->query("SELECT id,code,dlm,qty,city,price,extrafees,package,state FROM commands WHERE id='".$_POST['id']."'");
-					$command = $back->fetch();
-					if($command['state'] == "Livré"){
-						$oldprice = $command['price'];
-						$newprice = $_POST['price'];
-						if($command['city'] != $_POST['city']){
-							$command['city'] = $_POST['city'];
-						}
-						if($oldprice != $newprice){
-							$back = $bdd->query("SELECT facture FROM facturesdetails WHERE command='".$command['id']."'");
-							$row = $back->fetch();
-							$back = $bdd->query("SELECT deliveredfees FROM shippingfees WHERE city='".$command['city']."'");
-							$city = $back->fetch();
-							$price = ($newprice - $city['deliveredfees']) - ($oldprice - $city['deliveredfees']);
-							$req = $bdd->prepare("UPDATE factures SET price=(price+".$price.") WHERE code='".$row['facture']."'");
-							$req->execute();
-						}
-						if($command['package'] != $_POST['package']){
-							$back = $bdd->query("SELECT facture FROM facturesdetails WHERE command='".$command['id']."'");
-							$row = $back->fetch();
-							$back = $bdd->query("SELECT price FROM packaging WHERE id='".$command['package']."'");
-							$oldpackage = $back->fetch();
-							$back = $bdd->query("SELECT price FROM packaging WHERE id='".$_POST['package']."'");
-							$newpackage = $back->fetch();
-							$price = intval($newpackage['price']) - intval($oldpackage['price']);;
-							$req = $bdd->prepare("UPDATE factures SET price=(price-".$price.") WHERE code='".$row['facture']."'");
-							$req->execute();
-						}
-						if($command['extrafees'] != $_POST['extrafees']){
-							$back = $bdd->query("SELECT facture FROM facturesdetails WHERE command='".$command['id']."'");
-							$row = $back->fetch();
-							$price = intval($_POST['extrafees']) - intval($command['extrafees']);;
-							$req = $bdd->prepare("UPDATE factures SET price=(price-".$price.") WHERE code='".$row['facture']."'");
-							$req->execute();
-						}
-					}
-					
-					$note = "";
-					if($_POST['note'] != ""){
-						$note = "<b>Client: </b>".sanitize_vars($_POST['note'])."<br />";
-						if($_SESSION['type'] == "moderator"){
-							$note = "<b>Modérateur: </b>".sanitize_vars($_POST['note'])."<br />";
-						}
-						elseif($_SESSION['type'] == "dlm"){
-							$note = "<b>Livreur: </b>".sanitize_vars($_POST['note'])."<br />";
-						}
-					}
+            if ($_POST['action'] == "addcommand") {
+                try {
+                    if ($_POST['id'] == "0") {
+                        // Generate command code
+                        $rand = '';
+                        if (!empty($_POST['code'])) {
+                            $stmt = $bdd->prepare("SELECT fullname FROM users WHERE id = :client AND trash = '1'");
+                            $stmt->bindValue(':client', $_POST['client']);
+                            $stmt->execute();
+                            $row = $stmt->fetch();
+                            $rand = strtoupper(substr($row['fullname'], 0, 5)) . "-" . $_POST['code'];
+                        } else {
+                            do {
+                                $rand = $settings['cmdprefix'] . '-' . gmdate('dmY') . '-' . random();
+                                $stmt = $bdd->prepare("SELECT id FROM commands WHERE code = :code");
+                                $stmt->bindValue(':code', $rand);
+                                $stmt->execute();
+                            } while ($stmt->rowCount() != 0);
+                        }
 
-					$req = $bdd->prepare("UPDATE commands SET code='".sanitize_vars($_POST['code'])."',
-															  product='".sanitize_vars(substr($_POST['product'],1))."',
-															  qty='".sanitize_vars(substr($_POST['qty'],1))."',
-															  dlm='".sanitize_vars($_POST['dlm'])."',
-															  client='".sanitize_vars($_POST['client'])."',
-															  clientname='".sanitize_vars($_POST['clientname'])."',
-															  clientphone='".sanitize_vars($_POST['clientphone'])."',
-															  fullname='".sanitize_vars($_POST['fullname'])."',
-															  phone='".sanitize_vars($_POST['phone'])."',
-															  address='".sanitize_vars($_POST['address'])."',
-															  city='".sanitize_vars($_POST['city'])."',
-															  price='".sanitize_vars($_POST['price'])."',
-															  extrafees='".sanitize_vars($_POST['extrafees'])."',
-															  package='".sanitize_vars($_POST['package'])."',
-															  note=CONCAT(note,'".$note."'),
-															  echange='".sanitize_vars($_POST['change'])."',
-															  openpackage='".sanitize_vars($_POST['openpackage'])."',
-															  dateupdate='".time()."' WHERE id='".$_POST['id']."'");
-					$req->execute();
-					if($command['price'] != $_POST['price']){
-						$req = $bdd->prepare("INSERT INTO historylog(id,description,dateadd) VALUES('0','".$_SESSION['fullname']." a changé le prix du commande N° ".$command['code']." de [".$command['price']." DH] à [".$_POST['price']." DH]','".time()."')");
-						$req->execute();
-					}
-					if($command['qty'] != substr($_POST['qty'],1)){
-						$req = $bdd->prepare("INSERT INTO historylog(id,description,dateadd) VALUES('0','".$_SESSION['fullname']." a changé la quantité du commande N° ".$command['code']." de [".$command['qty']."] à [".substr($_POST['qty'],1)."]','".time()."')");
-						$req->execute();
-					}	
-					if($command['dlm'] != $_POST['dlm']){
-						$req = $bdd->prepare("INSERT INTO historylog(id,description,dateadd) VALUES('0','".$_SESSION['fullname']." a changé le livreur du commande N° ".$command['code']." de [".$command['dlm']."] à [".$_POST['dlm']."]','".time()."')");
-						$req->execute();
-						if($settings['onesignal'] != ""){
-							$back = $bdd->query("SELECT idplayer FROM users WHERE id='".$_POST['dlm']."' AND idplayer<>''");
-							if($back->rowCount() > 0){
-								$dlm = $back->fetch();
-								sendMessage($dlm['idplayer'],$command['code'],"Nouveau commande à traiter","https://servicehl.ma/is-admin",$settings['onesignal']);
-							}
-						}
-					}					
-				}
-			}
+                        if ($_POST['change'] == "1") {
+                            $rand = "CHANGE-" . $rand;
+                        }
+
+                        // Prepare note
+                        $note = "";
+                        if (!empty($_POST['note'])) {
+                            $note = "<b>Client: </b>" . sanitize_vars($_POST['note']) . "<br />";
+                        }
+
+                        // Insert with ALL columns explicitly defined
+                        $req = $bdd->prepare("INSERT INTO commands (
+                id,
+                code,
+                product,
+                qty,
+                dlm,
+                subdlm,
+                client,
+                clientname,
+                clientphone,
+                fullname,
+                phone,
+                address,
+                city,
+                price,
+                extrafees,
+                package,
+                state,
+                datereported,
+                note,
+                collected,
+                invoiced,
+                invoiceddlm,
+                treated,
+                archived,
+                echange,
+                openpackage,
+                dateadd,
+                dateupdate,
+                trash
+            ) VALUES (
+                '0',
+                :code,
+                :product,
+                :qty,
+                '0',
+                '0',
+                :client,
+                :clientname,
+                :clientphone,
+                :fullname,
+                :phone,
+                :address,
+                :city,
+                :price,
+                '0',
+                '0',
+                'Ajouté',
+                '',
+                :note,
+                'off',
+                'off',
+                'off',
+                'off',
+                '0',
+                :change,
+                :openpackage,
+                :dateadd,
+                :dateupdate,
+                '1'
+            )");
+
+                        $currentTime = time();
+
+                        // Bind all parameters
+                        $req->bindValue(':code', $rand);
+                        $req->bindValue(':product', sanitize_vars(substr($_POST['product'], 1)));
+                        $req->bindValue(':qty', sanitize_vars(substr($_POST['qty'], 1)));
+                        $req->bindValue(':client', $_POST['client']);
+                        $req->bindValue(':clientname', sanitize_vars($_POST['clientname']));
+                        $req->bindValue(':clientphone', sanitize_vars($_POST['clientphone']));
+                        $req->bindValue(':fullname', sanitize_vars($_POST['fullname']));
+                        $req->bindValue(':phone', sanitize_vars($_POST['phone']));
+                        $req->bindValue(':address', sanitize_vars($_POST['address']));
+                        $req->bindValue(':city', sanitize_vars($_POST['city']));
+                        $req->bindValue(':price', sanitize_vars($_POST['price']));
+                        $req->bindValue(':note', $note);
+                        $req->bindValue(':change', sanitize_vars($_POST['change']));
+                        $req->bindValue(':openpackage', sanitize_vars($_POST['openpackage']));
+                        $req->bindValue(':dateadd', $currentTime);
+                        $req->bindValue(':dateupdate', $currentTime);
+                        $req->execute();
+
+                        // Insert command history
+                        $reqHistory = $bdd->prepare("INSERT INTO commandshistory (
+                id,
+                command,
+                state,
+                agent,
+                dateadd
+            ) VALUES (
+                '0',
+                :command,
+                'Ajouté',
+                :agent,
+                :dateadd
+            )");
+
+                        $reqHistory->bindValue(':command', $rand);
+                        $reqHistory->bindValue(':agent', $_SESSION['fullname']);
+                        $reqHistory->bindValue(':dateadd', $currentTime);
+                        $reqHistory->execute();
+                    }
+
+                     else {
+                        // Update existing command
+                        $stmt = $bdd->prepare("SELECT id, code, dlm, qty, city, price, extrafees, package, state 
+                                 FROM commands WHERE id = :id");
+                        $stmt->bindValue(':id', $_POST['id']);
+                        $stmt->execute();
+                        $command = $stmt->fetch();
+
+                        if ($command['state'] == "Livré") {
+                            $oldprice = $command['price'];
+                            $newprice = $_POST['price'];
+
+                            if ($command['city'] != $_POST['city']) {
+                                $command['city'] = $_POST['city'];
+                            }
+
+                            // Handle price change
+                            if ($oldprice != $newprice) {
+                                $stmt = $bdd->prepare("SELECT facture FROM facturesdetails WHERE command = :command");
+                                $stmt->bindValue(':command', $command['id']);
+                                $stmt->execute();
+                                $row = $stmt->fetch();
+
+                                $stmt = $bdd->prepare("SELECT deliveredfees FROM shippingfees WHERE city = :city");
+                                $stmt->bindValue(':city', $command['city']);
+                                $stmt->execute();
+                                $city = $stmt->fetch();
+
+                                $price = ($newprice - $city['deliveredfees']) - ($oldprice - $city['deliveredfees']);
+
+                                $stmt = $bdd->prepare("UPDATE factures SET price = price + :price WHERE code = :code");
+                                $stmt->bindValue(':price', $price);
+                                $stmt->bindValue(':code', $row['facture']);
+                                $stmt->execute();
+                            }
+
+                            // Handle package change
+                            if ($command['package'] != $_POST['package']) {
+                                $stmt = $bdd->prepare("SELECT facture FROM facturesdetails WHERE command = :command");
+                                $stmt->bindValue(':command', $command['id']);
+                                $stmt->execute();
+                                $row = $stmt->fetch();
+
+                                $stmt = $bdd->prepare("SELECT price FROM packaging WHERE id = :id");
+                                $stmt->bindValue(':id', $command['package']);
+                                $stmt->execute();
+                                $oldpackage = $stmt->fetch();
+
+                                $stmt = $bdd->prepare("SELECT price FROM packaging WHERE id = :id");
+                                $stmt->bindValue(':id', $_POST['package']);
+                                $stmt->execute();
+                                $newpackage = $stmt->fetch();
+
+                                $price = intval($newpackage['price']) - intval($oldpackage['price']);
+
+                                $stmt = $bdd->prepare("UPDATE factures SET price = price - :price WHERE code = :code");
+                                $stmt->bindValue(':price', $price);
+                                $stmt->bindValue(':code', $row['facture']);
+                                $stmt->execute();
+                            }
+
+                            // Handle extra fees change
+                            if ($command['extrafees'] != $_POST['extrafees']) {
+                                $stmt = $bdd->prepare("SELECT facture FROM facturesdetails WHERE command = :command");
+                                $stmt->bindValue(':command', $command['id']);
+                                $stmt->execute();
+                                $row = $stmt->fetch();
+
+                                $price = intval($_POST['extrafees']) - intval($command['extrafees']);
+
+                                $stmt = $bdd->prepare("UPDATE factures SET price = price - :price WHERE code = :code");
+                                $stmt->bindValue(':price', $price);
+                                $stmt->bindValue(':code', $row['facture']);
+                                $stmt->execute();
+                            }
+                        }
+
+                        // Prepare note based on user type
+                        $note = "";
+                        if (!empty($_POST['note'])) {
+                            if ($_SESSION['type'] == "moderator") {
+                                $note = "<b>Modérateur: </b>" . sanitize_vars($_POST['note']) . "<br />";
+                            } elseif ($_SESSION['type'] == "dlm") {
+                                $note = "<b>Livreur: </b>" . sanitize_vars($_POST['note']) . "<br />";
+                            } else {
+                                $note = "<b>Client: </b>" . sanitize_vars($_POST['note']) . "<br />";
+                            }
+                        }
+
+                        // Update command
+                        $req = $bdd->prepare("UPDATE commands SET 
+                code = :code,
+                product = :product,
+                qty = :qty,
+                dlm = :dlm,
+                client = :client,
+                clientname = :clientname,
+                clientphone = :clientphone,
+                fullname = :fullname,
+                phone = :phone,
+                address = :address,
+                city = :city,
+                price = :price,
+                extrafees = :extrafees,
+                package = :package,
+                note = CONCAT(note, :note),
+                echange = :change,
+                openpackage = :openpackage,
+                dateupdate = :dateupdate 
+                WHERE id = :id");
+
+                        $req->bindValue(':code', sanitize_vars($_POST['code']));
+                        $req->bindValue(':product', sanitize_vars(substr($_POST['product'], 1)));
+                        $req->bindValue(':qty', sanitize_vars(substr($_POST['qty'], 1)));
+                        $req->bindValue(':dlm', sanitize_vars($_POST['dlm']));
+                        $req->bindValue(':client', sanitize_vars($_POST['client']));
+                        $req->bindValue(':clientname', sanitize_vars($_POST['clientname']));
+                        $req->bindValue(':clientphone', sanitize_vars($_POST['clientphone']));
+                        $req->bindValue(':fullname', sanitize_vars($_POST['fullname']));
+                        $req->bindValue(':phone', sanitize_vars($_POST['phone']));
+                        $req->bindValue(':address', sanitize_vars($_POST['address']));
+                        $req->bindValue(':city', sanitize_vars($_POST['city']));
+                        $req->bindValue(':price', sanitize_vars($_POST['price']));
+                        $req->bindValue(':extrafees', sanitize_vars($_POST['extrafees']));
+                        $req->bindValue(':package', sanitize_vars($_POST['package']));
+                        $req->bindValue(':note', $note);
+                        $req->bindValue(':change', sanitize_vars($_POST['change']));
+                        $req->bindValue(':openpackage', sanitize_vars($_POST['openpackage']));
+                        $req->bindValue(':dateupdate', time());
+                        $req->bindValue(':id', $_POST['id']);
+                        $req->execute();
+
+                        // Log changes
+                        if ($command['price'] != $_POST['price']) {
+                            $stmt = $bdd->prepare("INSERT INTO historylog (id, description, dateadd) 
+                    VALUES ('0', :description, :dateadd)");
+                            $stmt->bindValue(':description', $_SESSION['fullname'] . " a changé le prix du commande N° " .
+                                $command['code'] . " de [" . $command['price'] . " DH] à [" . $_POST['price'] . " DH]");
+                            $stmt->bindValue(':dateadd', time());
+                            $stmt->execute();
+                        }
+
+                        if ($command['qty'] != substr($_POST['qty'], 1)) {
+                            $stmt = $bdd->prepare("INSERT INTO historylog (id, description, dateadd) 
+                    VALUES ('0', :description, :dateadd)");
+                            $stmt->bindValue(':description', $_SESSION['fullname'] . " a changé la quantité du commande N° " .
+                                $command['code'] . " de [" . $command['qty'] . "] à [" . substr($_POST['qty'], 1) . "]");
+                            $stmt->bindValue(':dateadd', time());
+                            $stmt->execute();
+                        }
+
+                        if ($command['dlm'] != $_POST['dlm']) {
+                            $stmt = $bdd->prepare("INSERT INTO historylog (id, description, dateadd) 
+                    VALUES ('0', :description, :dateadd)");
+                            $stmt->bindValue(':description', $_SESSION['fullname'] . " a changé le livreur du commande N° " .
+                                $command['code'] . " de [" . $command['dlm'] . "] à [" . $_POST['dlm'] . "]");
+                            $stmt->bindValue(':dateadd', time());
+                            $stmt->execute();
+
+                            // Handle OneSignal notification
+                            if (!empty($settings['onesignal'])) {
+                                $stmt = $bdd->prepare("SELECT idplayer FROM users WHERE id = :dlm AND idplayer <> ''");
+                                $stmt->bindValue(':dlm', $_POST['dlm']);
+                                $stmt->execute();
+                                if ($stmt->rowCount() > 0) {
+                                    $dlm = $stmt->fetch();
+                                    sendMessage($dlm['idplayer'], $command['code'], "Nouveau commande à traiter",
+                                        "https://servicehl.ma/is-admin", $settings['onesignal']);
+                                }
+                            }
+                        }
+                    }
+                } catch (PDOException $e) {
+                    error_log("Error in addcommand action: " . $e->getMessage());
+                    // You might want to handle this error appropriately for your application
+                    throw $e;
+                }
+            }
 			
 			if($_POST['action'] == "changeaddress"){
 				$back = $bdd->query("SELECT code,fullname,phone FROM commands WHERE id='".$_POST['id']."'");
@@ -3943,7 +4144,7 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 				<p><?php echo $back->rowCount();?> commands de <?php echo $back->rowCount();?></p>
 				<?php
 			}
-			
+
 			if($_POST['action'] == "addfacture"){
 				$rand = '';
 				do{

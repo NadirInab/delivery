@@ -3,101 +3,159 @@ session_start();
 include("config.php");
 require_once __DIR__ . '/vendor/autoload.php';
 
-ob_start();
-$clientid = $_SESSION['id'];
-$clientfn = $_SESSION['fullname'];
-if($_GET['client'] != "0"){
-	$back = $bdd->query("SELECT id,fullname FROM users WHERE id='".$_GET['client']."' AND type='client'");
-	$row = $back->fetch();
-	$clientid = $row['id'];
-	$clientfn = $row['fullname'];
+
+//echo require_once __DIR__ . '/vendor/autoload.php';
+//die();
+
+try {
+    ob_start();
+
+    // Validate and sanitize input
+    $clientId = isset($_SESSION['id']) ? (int)$_SESSION['id'] : 0;
+    $clientFullname = isset($_SESSION['fullname']) ? htmlspecialchars($_SESSION['fullname']) : '';
+
+    // If specific client is requested
+    if (!empty($_GET['client']) && $_GET['client'] !== "0") {
+        $stmt = $bdd->prepare("SELECT id, fullname FROM users WHERE id = :client AND type = 'client'");
+        $stmt->bindValue(':client', $_GET['client']);
+        $stmt->execute();
+        if ($row = $stmt->fetch()) {
+            $clientId = (int)$row['id'];
+            $clientFullname = htmlspecialchars($row['fullname']);
+        }
+    }
+
+    // Validate transaction IDs
+    if (empty($_GET['tid'])) {
+        throw new Exception('No transaction IDs provided');
+    }
+
+    $ids = array_map('intval', explode(',', $_GET['tid']));
+    $idsString = implode(',', $ids); // Safe for SQL as all values are integers
+
+    // Check if BL exists
+    $stmt = $bdd->prepare("SELECT code, dateadd FROM bls WHERE client = :client AND cmds = :cmds");
+    $stmt->bindValue(':client', $clientId);
+    $stmt->bindValue(':cmds', $_GET['tid']);
+    $stmt->execute();
+
+    if ($stmt->rowCount() == 0) {
+        // Create new BL
+        $date = date('d/m/Y');
+        $bl = 'BL-' . date('dmY') . '-' . date('His');
+
+        $stmt = $bdd->prepare("INSERT INTO bls (id, dlm, subdlm, client, code, cmds, done, dateadd, trash) 
+                              VALUES ('0', '0', '0', :client, :code, :cmds, 'off', :dateadd, '1')");
+        $stmt->bindValue(':client', $clientId);
+        $stmt->bindValue(':code', $bl);
+        $stmt->bindValue(':cmds', $_GET['tid']);
+        $stmt->bindValue(':dateadd', time());
+        $stmt->execute();
+    } else {
+        $row = $stmt->fetch();
+        $bl = $row['code'];
+        $date = date('d/m/Y', $row['dateadd']);
+    }
+
+    // Start HTML content
+    ?>
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <style>
+            @page { margin: 25px; }
+            body { font-family: 'Arial'; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 4px; border: 1px solid #000000; }
+            .document-container { padding: 20px; border: 2px solid #000000; }
+            .header-logo { width: 200px; }
+            .bl-title { margin: 40px 0 20px; font-size: 24px; text-align: center; }
+            .data-table { font-size: 12px; text-align: center; }
+        </style>
+    </head>
+    <body>
+    <div class="document-container">
+        <table>
+            <tr>
+                <td style="width: 50%; border: none;">
+                    <?php
+                    $logo = "images/logo.png";
+                    if (!empty($settings['logo'])) {
+                        $logo = "uploads/" . htmlspecialchars($settings['logo']);
+                    }
+                    ?>
+                    <img src="<?php echo $logo; ?>" class="header-logo" alt="Logo">
+                </td>
+                <td style="width: 50%; font-weight: bold; border: none;">
+                    <p>Client: <?php echo $clientFullname; ?></p>
+                    <p>Nb. commandes: <?php echo count($ids) - 1; ?></p>
+                    <p>Date: <?php echo $date; ?></p>
+                </td>
+            </tr>
+        </table>
+
+        <h1 class="bl-title"><?php echo htmlspecialchars($bl); ?></h1>
+
+        <table class="data-table">
+            <tr>
+                <th style="width: 35px;">N°</th>
+                <th style="width: 180px;">Code d'envoi</th>
+                <th>Client</th>
+                <th>Adresse</th>
+                <th>Ville</th>
+                <th style="width: 60px;">CRBT</th>
+            </tr>
+            <?php
+            $stmt = $bdd->prepare("SELECT code, fullname, phone, address, city, price 
+                                     FROM commands WHERE id IN ($idsString)");
+            $stmt->execute();
+            $i = 1;
+            while ($fd = $stmt->fetch()) {
+                ?>
+                <tr>
+                    <td><?php echo $i; ?></td>
+                    <td><?php echo htmlspecialchars($fd['code']); ?></td>
+                    <td>
+                        <?php
+                        echo htmlspecialchars($fd['fullname']) . "<br />" .
+                            htmlspecialchars($fd['phone']);
+                        ?>
+                    </td>
+                    <td><?php echo htmlspecialchars($fd['address']); ?></td>
+                    <td><?php echo htmlspecialchars($fd['city']); ?></td>
+                    <td>
+                        <?php
+                        echo htmlspecialchars($fd['price']) . " " .
+                            htmlspecialchars($settings['currency']);
+                        ?>
+                    </td>
+                </tr>
+                <?php
+                $i++;
+            }
+            ?>
+        </table>
+    </div>
+    </body>
+    </html>
+    <?php
+    $content = ob_get_clean();
+//   $mpdf = new mPDF()
+    // Generate PDF
+//    $mpdf = new Mpdf ([
+//        'autoScriptToLang' => true,
+//        'autoLangToFont' => true
+//    ]);
+
+    $mpdf = new Mpdf\Mpdf(['autoScriptToLang' => true,'autoLangToFont' => true]);
+
+    $mpdf->WriteHTML($content);
+    $mpdf->Output($bl . '.pdf', 'D');
+
+} catch (Exception $e) {
+    error_log("Error generating PDF: " . $e->getMessage());
+    // Handle error appropriately - maybe show user-friendly message
+    echo "An error occurred while generating the PDF. Please try again.";
 }
-$ids = explode(",",$_GET['tid']);
-$back = $bdd->query("SELECT code,dateadd FROM bls WHERE client='".$clientid."' AND cmds='".$_GET['tid']."'");
-if($back->rowCount() == 0){
-	$date = date('d/m/Y');
-	$bl = 'BL-'.date('dmY').'-'.date('His');
-	$req = $bdd->prepare("INSERT INTO bls(id,dlm,client,code,cmds,done,dateadd,trash) VALUES('0','0','".$clientid."','".$bl."','".$_GET['tid']."','off','".time()."','1')");
-	$req->execute();
-}
-else{
-	$row = $back->fetch();
-	$bl = $row['code'];
-	$date = date('d/m/Y',$row['dateadd']);
-}
-?>
-<!DOCTYPE html>
-<html lang="zxx">
-	<head>
-		<meta charset="utf-8">
-		<style>
-			@page {
-				margin:25px;
-			}
-		</style>
-	</head>
-	<body>
-		<div style="padding:20px;font-family:'Arial';border:2px solid #000000;">
-			<table style="width:100%;font-family:'Arial';">
-				<tr>
-					<td style="width:50%;">
-						<?php
-						$logo = "images/logo.png";
-						if($settings['logo'] != ""){
-							$logo = "uploads/".$settings['logo'];
-						}
-						?>
-						<img src="<?php echo $logo;?>" width="200">
-					</td>
-					<td style="width:50%;font-weight:bold;">
-						<p>Client: <?php echo $clientfn;?></p>
-						<p>Nb. commandes: <?php echo (count($ids) - 1);?></p>
-						<p>Date: <?php echo $date;?></p>
-					</td>
-				</tr>
-			</table>
-			<h1 style="margin:40px 0px 20px 0px;font-size:24px;text-align:center;"><?php echo $bl;?></h1>
-			<table style="width:100%;font-size:12px;font-family:'Arial';text-align:center;border:1px solid #000000;">
-				<tr>
-					<th style="width:35px;padding:4px;border:1px solid #000000;">N&ordm;</th>
-					<th style="width:180px;padding:4px;border:1px solid #000000;">Code d'envoi</th>
-					<th style="padding:4px;border:1px solid #000000;">Client</th>
-					<th style="padding:4px;border:1px solid #000000;">Adresse</th>
-					<th style="padding:4px;border:1px solid #000000;">Ville</th>
-					<th style="width:60px;padding:4px;border:1px solid #000000;">CRBT</th>
-				</tr>
-				<?php
-				$i = 1;
-				$back = $bdd->query("SELECT code,fullname,phone,address,city,price FROM commands WHERE id IN(".$_GET['tid'].")");
-				while($fd = $back->fetch()){
-					?>
-				<tr>
-					<td style="padding:4px;border:1px solid #000000;"><?php echo $i;?></td>
-					<td style="padding:4px;border:1px solid #000000;">
-					<?php
-					//$generator = new \Picqer\Barcode\BarcodeGeneratorJPG();
-					//echo '<img src="data:image/jpeg;base64,' . base64_encode($generator->getBarcode($fd['code'], $generator::TYPE_CODE_128)) . '" style="width:160px;height:40px;"><br />';
-					echo $fd['code'];
-					?>
-					</td>
-					<td style="padding:4px;border:1px solid #000000;"><?php echo $fd['fullname']."<br />".$fd['phone'];?></td>
-					<td style="padding:4px;border:1px solid #000000;"><?php echo $fd['address'];?></td>
-					<td style="padding:4px;border:1px solid #000000;"><?php echo $fd['city'];?></td>
-					<td style="padding:4px;border:1px solid #000000;"><?php echo $fd['price']." ".$settings['currency'];?></td>				
-				</tr>
-					<?php
-					$i += 1;
-				}
-				?>
-			</table>
-		</div>
-	</body>
-</html>
-<?php
-$content = ob_get_clean();
-$mpdf = new \mPDF();
-$mpdf->autoScriptToLang = true;
-$mpdf->autoLangToFont = true;
-$mpdf->WriteHTML($content);
-$mpdf->Output($bl.'.pdf','D');
 ?>

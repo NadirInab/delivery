@@ -1915,8 +1915,8 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 					$req->execute();
 				}
 				else{
-					$req = $bdd->prepare("UPDATE packaging SET title='".sanitize_vars($_POST['title'])."',price='".sanitize_vars($_POST['title'])."' WHERE id='".$_POST['id']."'");
-					$req->execute();
+                    $req = $bdd->prepare("UPDATE packaging SET title = ?, price = ? WHERE id = ?");
+                    $req->execute([sanitize_vars($_POST['title']), sanitize_vars($_POST['price']), $_POST['id']]);
 				}
 			}
 			
@@ -1948,9 +1948,9 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 					</tr>
 					<?php
 					$req = "SELECT * FROM packaging WHERE trash='".$_POST['state']."'";
-					if($_POST['keyword'] != ""){
-						$req .= " AND city LIKE '%".$_POST['keyword']."%'";
-					}
+//					if($_POST['keyword'] != ""){
+//						$req .= " AND city LIKE '%".$_POST['keyword']."%'";
+//					}
 					if($_POST['sortby'] != ""){
 						$req .= " ORDER BY ".$_POST['sortby'];
 					}
@@ -5420,6 +5420,7 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 				if($_POST['table'] == "shipments"){
 					$back = $bdd->query("SELECT client,stock,title,ref,qty,received FROM shipments WHERE id='".$_POST['id']."'");
 					$row = $back->fetch();
+//                    dumper($row);
 					if($_POST['state'] == "on" AND $row['received'] == "off"){
 						$back = $bdd->query("SELECT id FROM stocks WHERE id='".$row['stock']."' AND client='".$row['client']."'");
 						if($back->rowCount() != 0){
@@ -5432,7 +5433,7 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 						}
 					}
 					elseif($_POST['state'] == "off" AND $row['received'] == "on"){
-						$req = $bdd->prepare("UPDATE stocks SET qty=qty-".$row['qty']." WHERE id='".$row['stock']."' AND dlm='".$row['client']."'");
+						$req = $bdd->prepare("UPDATE stocks SET qty=qty-".$row['qty']." WHERE id='".$row['stock']."' AND client='".$row['client']."'");
 						$req->execute();
 					}
 				}

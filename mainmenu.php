@@ -10,8 +10,11 @@
 		}
 		else{
 			?>
-	<div class="lx-logo">
+	<div class="lx-logo" style="display: flex; flex-direction: row; justify-content: space-evenly; align-items: center">
+        <img src="images/logo2.png" style="width:70px;height: 90px" />
 		<a href="index.php"><?php echo $settings['appname'];?></a>
+
+
 	</div>
 			<?php
 		}

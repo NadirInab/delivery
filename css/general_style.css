@@ -31,13 +31,15 @@ button:focus {
     width: 10px;
 }
 .lx-main-leftside::-webkit-scrollbar-track {
-	background:#2f4050;
+	/*background:#2C3930;*/
+	background:#677D6A;
 }
 .lx-main-leftside::-webkit-scrollbar-thumb {
 	background:rgba(0,0,0,0.0);
 }
 .lx-main-leftside:hover::-webkit-scrollbar-thumb {
-	background:rgba(102,112,121,1.0);
+	/*background:rgba(102,112,121,1.0); !* left menu styling *!*/
+	background:#889E73; /* left menu styling */
 	border-radius:10px;
 }
 

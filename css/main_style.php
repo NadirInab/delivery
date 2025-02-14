@@ -243,9 +243,9 @@ include("../config.php");
 	z-index:10;
 	top:0px;
 	left:0px;	
-	width:230px;
+	width:245px;
 	height:100%;
-	background:#2f4050;
+	background:#1A3636;
 	transition:all ease 0.3s;
 	overflow:auto;
 }
@@ -284,13 +284,17 @@ include("../config.php");
 	font-family:'Montserrat','Cairo';
 	text-transform:uppercase;
 	line-height:14px;
-	color:#FFFFFF;
+	color:#c4e1c8;
+    font-weight: bold ;
+<!--	color:#F1C40F;-->
 }
 .lx-main-menu ul li a:hover{
-	background:rgba(0,0,0,0.05);
+	background:#d6bd9875;
+color:white
 }
 .lx-main-menu ul li a.active{
-	background:rgba(0,0,0,0.1);
+background:#d6bd9875;
+color:white
 }
 .lx-main-menu ul li a img{
 	position:relative;
@@ -465,7 +469,7 @@ include("../config.php");
 	padding:8px 10px;
 	font-weight:500;
 	color:#FFFFFF;
-	background:#39add1;
+	background:#16404D;
 }
 .lx-submenu li a:hover{
 	box-shadow:0px 0px 5px #BEBEBE;
@@ -534,7 +538,7 @@ include("../config.php");
 	padding:10px;
 	font-size:13px;
 	font-weight:500;
-	background:#39add1;
+	background:#16404D;
 	color:#FFFFFF;
 }
 @media(max-width:768px){
@@ -544,7 +548,7 @@ include("../config.php");
 	}
 }
 .lx-add-form a.lx-new:hover{
-	background:#339bbc;
+	background:#285f55;
 }
 .lx-add-form a.lx-new input{
 	position:absolute;
@@ -1625,7 +1629,7 @@ input[readonly]{
 	padding:10px;
 	font-size:13px;
 	font-weight:500;
-	background:#39add1;
+	background:#16404D;
 	color:#FFFFFF;
 }
 .lx-action-bulk:hover a{
@@ -2279,7 +2283,7 @@ tr[data-row]{
 	padding:7px 8px;
 	font-size:16px;
 	text-align:center;
-	background:#39add1;
+	background:#16404D;
 	color:#FFFFFF;
 	border-radius:2px;
 }

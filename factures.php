@@ -1,7 +1,11 @@
 <?php
 session_start();
+global $settings ;
+global $parametres ;
 include("config.php");
 
+
+//$bdd = $GLOBALS['bdd'] ;
 if(!isset($_SESSION['id'])){
 	header('location: login.php');
 }

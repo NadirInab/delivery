@@ -5,10 +5,10 @@ require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/classes/phpqrcode/qrlib.php';
 
 
-//dumper($GLOBALS['bdd']);
 $bdd = $GLOBALS['bdd'] ;
 if($_GET['tid'] != ""){
-	$mpdf = new \mPDF('utf-8', array(103,100));
+//	$mpdf = new \Mpdf\Mpdf('utf-8', array(103,100));
+	$mpdf = new \Mpdf\Mpdf(['utf-8', array(103,100)]);
 	$mpdf->autoScriptToLang = true;
 	$mpdf->autoLangToFont = true;
 	$back = $bdd->query("SELECT * FROM commands WHERE id IN(".$_GET['tid'].")");

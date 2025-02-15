@@ -4148,6 +4148,8 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 			}
 
 			if($_POST['action'] == "addfacture"){
+                
+//                dumper($_POST) ;
 				$rand = '';
 				do{
 					$rand = 'FCT-'.date('dmY').'-'.random();
@@ -4210,12 +4212,13 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 				elseif($_POST['type'] == "client"){
 					$req = "";
 					if($_POST['id'] == 0){
-						$req = $bdd->prepare("INSERT INTO factures(id,code,dlm,client,nbcommands,price,note,validated,received,datecreated,datereceived,trash) VALUES('0','".$rand."','0','".sanitize_vars($_POST['user'])."','".count($commands)."','0','','off','off','".time()."','','1')");
+						$req = $bdd->prepare("INSERT INTO factures(id,code,dlm,client,nbcommands,price,note,validated,received,datecreated,datereceived,trash)
+               VALUES('0','".$rand."','0','".sanitize_vars($_POST['user'])."','".count($commands)."','0','','off','off','".time()."','','1')");
 						$req->execute();	
 						for($i=0;$i<count($commands);$i++){
 							$req = $bdd->prepare("UPDATE commands SET invoiced='on' WHERE id='".$commands[$i]."'");
 							$req->execute();
-							$req = $bdd->prepare("INSERT INTO facturesdetails VALUES('','".$rand."','".$commands[$i]."')");
+							$req = $bdd->prepare("INSERT INTO facturesdetails(facture, command) VALUES('".$rand."','".$commands[$i]."')");
 							$req->execute();						
 						}
 						$req = " code='".$rand."'";

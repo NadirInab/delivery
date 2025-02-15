@@ -2,11 +2,10 @@
 try{
 	$bdd = new PDO('mysql:host=localhost;port=3307;dbname=gliv1;charset=utf8', 'root', 'pwd', array(PDO::ATTR_PERSISTENT => true));
 }
+
 catch(Exception $e){
 	die('Erreur : '.$e->getMessage());
 }
-
-
 function dumper($data)
 {
     echo "<pre>" ;
@@ -53,6 +52,7 @@ if(isset($_SESSION['type'])){
 }
 $back = $bdd->query("SELECT * FROM settings");
 $settings = $back->fetch();
+//dumper($bdd);
 if($settings['cmdprefix'] == ""){
 	$settings['cmdprefix'] = "CMD";
 }

@@ -689,7 +689,7 @@ color:white
 	padding:10px;
 	font-size:13px;
 	font-weight:500;
-	background:#39add1;
+	background:#1A3636;
 	color:#FFFFFF;
 }
 .lx-login .lx-submit{

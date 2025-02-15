@@ -112,7 +112,7 @@ $row1 = $back1->fetch();
 </html>
 <?php
 $content = ob_get_clean();
-$mpdf = new \mPDF();
+$mpdf = new \Mpdf\Mpdf();
 $mpdf->autoScriptToLang = true;
 $mpdf->autoLangToFont = true;
 $mpdf->WriteHTML($content);

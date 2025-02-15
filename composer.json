@@ -2,7 +2,7 @@
     "require": {
         "mpdf/mpdf": "^8.2",
         "spipu/html2pdf": "^5.2",
-        "picqer/php-barcode-generator": "^0.3.0",
+        "picqer/php-barcode-generator": "^2.2.4",
         "tecnickcom/tcpdf": "^6.8"
     }
 }

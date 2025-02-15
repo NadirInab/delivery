@@ -95,7 +95,7 @@ include("../config.php");
 	left:0px;
 	width:100%;
 	height:70px;
-	background:#FFFFFF;
+	background:#FBFBFB;
 	box-shadow:0 2px 2px rgba(0,0,0,0.05), 0 1px 0 rgba(0,0,0,0.05);
 }
 .lx-header-content{
@@ -485,7 +485,7 @@ color:white
 .lx-page-content{
 	margin:0px 20px 20px;
 	padding:5px;
-	background:#FFFFFF;
+	background:#FBFBFB;
 	border:1px solid rgb(233, 236, 239);
 	border-radius:4px;
 	box-shadow:0 0 20px 0 rgba(183,190,199,0.15);
@@ -761,15 +761,15 @@ color:white
 }
 .lx-table table{
 	width:100%;
-	background:#FFFFFF;
+	background:#D0DDD0;
 }
 .lx-table table tr:nth-child(2n+1){
-	background:#FAFAFA;
+	background:#E8F9FF;
 }
 .lx-table table tr td{
 	padding:10px;
-	font-weight:300;
-	color:#858585;
+	font-weight:500;
+	color:#16404D;
 	border-right:1px solid #d3d3d3;
 }
 .lx-table table tr td:first-child{

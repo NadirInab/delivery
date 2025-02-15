@@ -3,6 +3,9 @@ session_start();
 include("config.php");
 require_once __DIR__ . '/vendor/autoload.php';
 
+
+$bdd = $GLOBALS['bdd'];
+
 ob_start();
 $ids = explode(",",$_GET['tid']);
 $back = $bdd->query("SELECT * FROM bls WHERE subdlm='".$_GET['subdlm']."' AND cmds='".$_GET['tid']."'");

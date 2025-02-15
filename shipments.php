@@ -1,7 +1,7 @@
 <?php
 session_start();
 include("config.php");
-
+global $parametres;
 if(!isset($_SESSION['id'])){
 	header('location: login.php');
 }
@@ -109,9 +109,9 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 							<?php
 							}
 							$nb = 20;
-							if($parametres['nbrows'] != "" AND $parametres['nbrows'] != "0"){
+							if(is_array($parametres) && isset($parametres) && $parametres['nbrows'] != "" AND $parametres['nbrows'] != "0"){
 								$nb = $parametres['nbrows'];
-							}						
+							}
 							?>
 							<div class="lx-action-bulk">
 								<label><span>Afficher: </span>

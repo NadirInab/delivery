@@ -3,6 +3,9 @@ session_start();
 include("config.php");
 require_once __DIR__ . '/vendor/autoload.php';
 
+
+$bdd = $GLOBALS['bdd'];
+
 ob_start();
 $ids = explode(",",$_GET['tid']);
 $back = $bdd->query("SELECT code,dateadd FROM bls WHERE client='".$_GET['client']."' AND cmds='".$_GET['tid']."'");

@@ -1,11 +1,19 @@
 ﻿<?php
-try{
-	$bdd = new PDO('mysql:host=localhost;port=3307;dbname=gliv1;charset=utf8', 'root', 'pwd', array(PDO::ATTR_PERSISTENT => true));
+
+try {
+    $GLOBALS['bdd'] = new PDO(
+        'mysql:host=localhost;port=3307;dbname=gliv1;charset=utf8',
+        'root',
+        'pwd',
+        [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_PERSISTENT => true
+        ]
+    );
+} catch (Exception $e) {
+    die('Database connection failed: ' . $e->getMessage());
 }
 
-catch(Exception $e){
-	die('Erreur : '.$e->getMessage());
-}
 function dumper($data)
 {
     echo "<pre>" ;

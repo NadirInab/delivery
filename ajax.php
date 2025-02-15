@@ -2249,28 +2249,30 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
                 dateupdate = :dateupdate 
                 WHERE id = :id");
 
-                        $req->bindValue(':code', sanitize_vars($_POST['code']));
-                        $req->bindValue(':product', sanitize_vars(substr($_POST['product'], 1)));
-                        $req->bindValue(':qty', sanitize_vars(substr($_POST['qty'], 1)));
-                        $req->bindValue(':dlm', sanitize_vars($_POST['dlm']));
-                        $req->bindValue(':client', sanitize_vars($_POST['client']));
-                        $req->bindValue(':clientname', sanitize_vars($_POST['clientname']));
-                        $req->bindValue(':clientphone', sanitize_vars($_POST['clientphone']));
-                        $req->bindValue(':fullname', sanitize_vars($_POST['fullname']));
-                        $req->bindValue(':phone', sanitize_vars($_POST['phone']));
-                        $req->bindValue(':address', sanitize_vars($_POST['address']));
-                        $req->bindValue(':city', sanitize_vars($_POST['city']));
-                        $req->bindValue(':price', sanitize_vars($_POST['price']));
-                        $req->bindValue(':extrafees', sanitize_vars($_POST['extrafees']));
-                        $req->bindValue(':package', sanitize_vars($_POST['package']));
-                        $req->bindValue(':note', $note);
-                        $req->bindValue(':change', sanitize_vars($_POST['change']));
-                        $req->bindValue(':openpackage', sanitize_vars($_POST['openpackage']));
-                        $req->bindValue(':dateupdate', time());
-                        $req->bindValue(':id', $_POST['id']);
-                        $req->execute();
+                         $req->bindValue(':code', empty($_POST['code']) ? null : sanitize_vars($_POST['code']), empty($_POST['code']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':product', empty($_POST['product']) ? null : sanitize_vars(substr($_POST['product'], 1)), empty($_POST['product']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':qty', empty($_POST['qty']) ? null : sanitize_vars(substr($_POST['qty'], 1)), empty($_POST['qty']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':dlm', empty($_POST['dlm']) ? null : sanitize_vars($_POST['dlm']), empty($_POST['dlm']) ? PDO::PARAM_NULL : PDO::PARAM_INT);
+                         $req->bindValue(':client', empty($_POST['client']) ? null : sanitize_vars($_POST['client']), empty($_POST['client']) ? PDO::PARAM_NULL : PDO::PARAM_INT);
+                         $req->bindValue(':clientname', empty($_POST['clientname']) ? null : sanitize_vars($_POST['clientname']), empty($_POST['clientname']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':clientphone', empty($_POST['clientphone']) ? null : sanitize_vars($_POST['clientphone']), empty($_POST['clientphone']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':fullname', empty($_POST['fullname']) ? null : sanitize_vars($_POST['fullname']), empty($_POST['fullname']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':phone', empty($_POST['phone']) ? null : sanitize_vars($_POST['phone']), empty($_POST['phone']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':address', empty($_POST['address']) ? null : sanitize_vars($_POST['address']), empty($_POST['address']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':city', empty($_POST['city']) ? null : sanitize_vars($_POST['city']), empty($_POST['city']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':price', empty($_POST['price']) ? null : sanitize_vars($_POST['price']), empty($_POST['price']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':extrafees', empty($_POST['extrafees']) ? null : sanitize_vars($_POST['extrafees']), empty($_POST['extrafees']) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':package', empty($_POST['package']) ? null : sanitize_vars($_POST['package']), empty($_POST['package']) ? PDO::PARAM_NULL : PDO::PARAM_INT);
+                         $req->bindValue(':note', empty($note) ? null : $note, empty($note) ? PDO::PARAM_NULL : PDO::PARAM_STR);
+                         $req->bindValue(':change', empty($_POST['change']) ? null : sanitize_vars($_POST['change']), empty($_POST['change']) ? PDO::PARAM_NULL : PDO::PARAM_INT);
+                         $req->bindValue(':openpackage', empty($_POST['openpackage']) ? null : sanitize_vars($_POST['openpackage']), empty($_POST['openpackage']) ? PDO::PARAM_NULL : PDO::PARAM_INT);
+                         $req->bindValue(':dateupdate', time(), PDO::PARAM_INT);
+                         $req->bindValue(':id', empty($_POST['id']) ? null : $_POST['id'], empty($_POST['id']) ? PDO::PARAM_NULL : PDO::PARAM_INT);
 
-                        // Log changes
+                         $req->execute();
+
+
+                         // Log changes
                         if ($command['price'] != $_POST['price']) {
                             $stmt = $bdd->prepare("INSERT INTO historylog (id, description, dateadd) 
                     VALUES ('0', :description, :dateadd)");
@@ -5103,13 +5105,9 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 						<td>
 							<?php
 							$req = "";
-							if($_POST['datestart'] != "" AND $_POST['dateend'] != ""){
-								$datestart = strtotime(str_replace("/","-",$_POST['datestart']));
-								$dateend = strtotime(str_replace("/","-",$_POST['dateend'])) + (60*60*24) - 1;
-								$req .= " AND (datecreated BETWEEN '".$datestart."' AND '".$dateend."')";
-							}
 							$back = $bdd->query("SELECT command FROM factures f,facturesdetails fd WHERE f.code=fd.facture AND dlm='0' AND client<>'0' AND trash='1' AND received='on'".$req);
 							$clientfees = 0;
+//                            dumper($back->fetch());
 							while($row = $back->fetch()){
 								$back1 = $bdd->query("SELECT client,city,extrafees,(SELECT price FROM packaging WHERE id=c.package) AS packageprice,state FROM commands c WHERE id='".$row['command']."'");
 								$fd = $back1->fetch();

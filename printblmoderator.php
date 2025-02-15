@@ -3,6 +3,9 @@ session_start();
 include("config.php");
 require_once __DIR__ . '/vendor/autoload.php';
 
+
+$bdd = $GLOBALS['bdd'];
+
 ob_start();
 $ids = explode(",",$_GET['tid']);
 $back = $bdd->query("SELECT code,dateadd FROM bls WHERE dlm='".$_GET['dlm']."' AND cmds='".$_GET['tid']."'");
@@ -139,7 +142,7 @@ $user = $back1->fetch();
 </html>
 <?php
 $content = ob_get_clean();
-$mpdf = new \mPDF();
+$mpdf = new \Mpdf\Mpdf();
 $mpdf->autoScriptToLang = true;
 $mpdf->autoLangToFont = true;
 $mpdf->WriteHTML($content);

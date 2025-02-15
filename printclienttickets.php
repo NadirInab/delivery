@@ -1,9 +1,9 @@
 <?php
 
-//use Mpdf\Mpdf;
-
 session_start();
 include("config.php");
+
+$bdd = $GLOBALS['bdd'];
 require_once __DIR__ . '/vendor/autoload.php';
 require_once __DIR__ . '/classes/phpqrcode/qrlib.php';
 

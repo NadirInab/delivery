@@ -4,8 +4,7 @@ include("config.php");
 require_once __DIR__ . '/vendor/autoload.php';
 
 
-//echo require_once __DIR__ . '/vendor/autoload.php';
-//die();
+$bdd = $GLOBALS['bdd'];
 
 try {
     ob_start();

@@ -1,5 +1,7 @@
 <?php
 session_start();
+
+global $parametres ;
 include("config.php");
 
 if(!isset($_SESSION['id'])){
@@ -102,7 +104,7 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 							</div>
 							<?php
 							$nb = 20;
-							if($parametres['nbrows'] != "" AND $parametres['nbrows'] != "0"){
+							if( is_array($parametres) && isset($parametres) && $parametres['nbrows'] != "" AND $parametres['nbrows'] != "0"){
 								$nb = $parametres['nbrows'];
 							}						
 							?>

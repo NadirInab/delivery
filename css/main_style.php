@@ -284,7 +284,7 @@ include("../config.php");
 	font-family:'Montserrat','Cairo';
 	text-transform:uppercase;
 	line-height:14px;
-	color:#c4e1c8;
+	color:#d5d9d6;
     font-weight: bold ;
 <!--	color:#F1C40F;-->
 }

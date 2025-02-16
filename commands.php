@@ -3,7 +3,8 @@ session_start();
 include("config.php");
 
 $_SESSION['errorimport'] = "";
-
+//session_destroy();
+//dumper($_SESSION);
 if(!isset($_SESSION['id'])){
 	header('location: login.php');
 }

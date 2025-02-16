@@ -11,7 +11,7 @@
 		else{
 			?>
 	<div class="lx-logo" style="display: flex; flex-direction: row; justify-content: space-evenly; align-items: center">
-        <img src="images/logo3.jpg" style="width:120px;height: 110px" />
+        <img src="images/logo3.png" style="width:120px;height: 110px" />
 		<a href="index.php"><?php echo $settings['appname'] ;?></a>
 
 

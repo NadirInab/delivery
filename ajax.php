@@ -892,13 +892,10 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 
 			if($_POST['action'] == "addclient"){
 				$back = $bdd->query("SELECT id FROM users WHERE email='".$_POST['email']."'");
-//                dumper($back);
-                echo "Hola here" ;
-//                die() ;
 				if($back->rowCount() == 0){				
 					if($_POST['id'] == "0"){
 						$req = $bdd->prepare("INSERT INTO users(id,upuser,fullname,picture,email,password,phone,sav,city,cin,store,bank,rib,stockout,emailstockout,type,roles,active,datesignup,trash)
-                    VALUES ('0',1,'".sanitize_vars($_POST['fullname'])."','avatar.png','".sanitize_vars($_POST['email'])."','".sanitize_vars($_POST['password'])."','".sanitize_vars($_POST['phone'])."','".sanitize_vars($_POST['sav'])."','".sanitize_vars($_POST['city'])."','".sanitize_vars($_POST['cin'])."','".sanitize_vars($_POST['store'])."','".sanitize_vars($_POST['bank'])."','".sanitize_vars($_POST['rib'])."','".sanitize_vars($_POST['stockout'])."','test','client','','on','".time()."','1')");
+                    VALUES ('0',1,'".sanitize_vars($_POST['fullname'])."','avatar.png','".sanitize_vars($_POST['email'])."','".sanitize_vars($_POST['password'])."','".sanitize_vars($_POST['phone'])."','".sanitize_vars($_POST['sav'])."','".sanitize_vars($_POST['city'])."','".sanitize_vars($_POST['cin'])."','".sanitize_vars($_POST['store'])."','".sanitize_vars($_POST['bank'])."','".sanitize_vars($_POST['rib'])."','".sanitize_vars($_POST['stockout'])."',' ','client','','on','".time()."','1')");
 						$req->execute();
 					}
 					else{
@@ -1048,7 +1045,6 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 				$back = $bdd->query("SELECT id FROM users WHERE email='".$_POST['email']."'");
 				if($back->rowCount() == 0){				
 					if($_POST['id'] == "0"){
-                        dumper($_SESSION);
 						$req = $bdd->prepare("INSERT INTO users(id,upuser,fullname,picture,email,password,phone,sav,city,cin,store,bank,rib,stockout,type,roles,active,datesignup,trash) VALUES ('0','".$_SESSION['id']."','".sanitize_vars($_POST['fullname'])."','avatar.png','".sanitize_vars($_POST['email'])."','".sanitize_vars($_POST['password'])."','".sanitize_vars($_POST['phone'])."','','','','','','','','worker','','on','".time()."','1')");
 						$req->execute();
 					}

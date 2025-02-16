@@ -1,6 +1,8 @@
 <?php
 session_start();
 include("config.php");
+$bdd = $GLOBALS['bdd'] ;
+//dumper($_SESSION);
 
 if(isset($_POST['username'])){
 	$back = $bdd->query("SELECT id FROM users WHERE email='".sanitize_vars($_POST['username'])."' AND password='".sanitize_vars($_POST['password'])."'");

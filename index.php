@@ -7,7 +7,7 @@ if(!isset($_SESSION['id'])){
 }
 else{
 	if($_SESSION['type'] != "moderator"){
-		//header('location: commands.php');
+	//	header('location: commands.php');
 	}	
 }
 

@@ -111,7 +111,7 @@ if(file_exists("installer.php")){
 									<label><input type="text" name="username" placeholder="Adresse E-mail" /></label>
 								</div>
 								<div class="lx-textfield">
-									<label><input type="password" name="password" placeholder="Mot de passe" /><i class="fa fa-eye-slash"></i></label>
+									<label><input type="password" name="password" placeholder="Mot de passe" />
 								</div>
 								<div class="lx-textfield">
 									<label style="float:left;"><input type="checkbox" name="rememberme" value="yes" <?php echo isset($_COOKIE['rememberme'])?"checked":"";?> /> Se souvenir de moi<del class="checkmark"></del></label>

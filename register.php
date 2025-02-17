@@ -175,7 +175,7 @@ function sanitize_vars($data) {
             <button type="submit" class="submit-button">SIGN UP</button>
 
             <!-- Login Link -->
-            <p class="login-link">Have already an account? <a href="login.php">Login here</a></p>
+            <p class="login-link">Have already an account? <a href="login2.php">Login here</a></p>
         </form>
     </div>
 
@@ -187,11 +187,12 @@ function sanitize_vars($data) {
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-    // Initialize Leaflet Map
-    const map = L.map('map').setView([31.7917, -8.0926], 7);
+    const map = L.map('map', { zoomControl: false }).setView([31.7917, -8.0926], 7);
+
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
+
 
     map.dragging.disable();
     map.touchZoom.disable();
@@ -225,7 +226,7 @@ function sanitize_vars($data) {
 
     // Redirect to Login Page
     function redirectToLogin() {
-        window.location.href = 'login.php';
+        window.location.href = 'login2.php';
     }
 </script>
 </body>

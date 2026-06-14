@@ -2,9 +2,9 @@
 
 try {
     $GLOBALS['bdd'] = new PDO(
-        'mysql:host=localhost;port=3306;dbname=orizor8g_gliv1;charset=utf8',
-        'orizor8g_orizone',
-        'rain@orizone',
+        'mysql:host=localhost;port=3307;dbname=gliv1;charset=utf8',
+        'root',
+        'pwd',
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_PERSISTENT => true

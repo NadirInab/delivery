@@ -3,8 +3,7 @@ session_start();
 include("config.php");
 
 $_SESSION['errorimport'] = "";
-//session_destroy();
-//dumper($_SESSION);
+
 if(!isset($_SESSION['id'])){
 	header('location: login.php');
 }
@@ -178,10 +177,11 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 										<input type="text" name="searchadvanced" style="margin-bottom:20px;" />
 										<ul>
 											<?php
-											$back = $bdd->query("SELECT DISTINCT city FROM shippingfees WHERE trash='1' ORDER BY city");
-											if($_SESSION['type'] == "dlm"){
-												$back = $bdd->query("SELECT DISTINCT city FROM shippingfees WHERE trash='1' AND dlm='".$_SESSION['id']."' ORDER BY city");
-											}
+											$back = $bdd->query("SELECT DISTINCT city FROM cities ORDER BY city");
+								// 			$back = $bdd->query("SELECT DISTINCT city FROM shippingfees WHERE trash='1' ORDER BY city");
+								// 			if($_SESSION['type'] == "dlm"){
+								// 				$back = $bdd->query("SELECT DISTINCT city FROM shippingfees WHERE trash='1' AND dlm='".$_SESSION['id']."' ORDER BY city");
+								// 			}
 											while($row = $back->fetch()){
 												?>
 											<li><label><input type="checkbox" value="<?php echo $row['city'];?>" /> <?php echo $row['city'];?><del class="checkmark"></del></label></li>

@@ -1,0 +1,326 @@
+[2025-02-17 18:48:25] Starting PDF generation...
+[2025-02-17 18:48:25] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-17 18:48:25] Transaction IDs: 0,31
+[2025-02-17 18:48:25] Existing BL found: BL-17022025-184029, Date: 17/02/2025
+[2025-02-17 18:48:25] HTML content generated successfully.
+[2025-02-17 18:48:25] Error generating PDF: mbstring extension must be loaded in order to run mPDF
+[2025-02-17 18:48:56] Starting PDF generation...
+[2025-02-17 18:48:56] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-17 18:48:56] Transaction IDs: 0,31
+[2025-02-17 18:48:56] Existing BL found: BL-17022025-184029, Date: 17/02/2025
+[2025-02-17 18:48:56] HTML content generated successfully.
+[2025-02-17 18:48:56] Error generating PDF: Invalid input characters. Did you set $mpdf->in_charset properly?
+[2025-02-17 18:50:00] Starting PDF generation...
+[2025-02-17 18:50:00] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-17 18:50:00] Transaction IDs: 0,31
+[2025-02-17 18:50:00] Existing BL found: BL-17022025-184029, Date: 17/02/2025
+[2025-02-17 18:50:00] HTML content generated successfully.
+[2025-02-17 18:50:00] Error generating PDF: Invalid input characters. Did you set $mpdf->in_charset properly?
+[2025-02-17 18:51:36] Starting PDF generation...
+[2025-02-17 18:51:36] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-17 18:51:36] Transaction IDs: 0,31
+[2025-02-17 18:51:36] Existing BL found: BL-17022025-184029, Date: 17/02/2025
+[2025-02-17 18:51:36] HTML content generated successfully.
+[2025-02-17 18:51:36] Error generating PDF: Invalid input characters. Did you set $mpdf->in_charset properly?
+[2025-02-17 18:52:32] Starting PDF generation...
+[2025-02-17 18:52:32] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-17 18:52:32] Transaction IDs: 0,31
+[2025-02-17 18:52:32] Existing BL found: BL-17022025-184029, Date: 17/02/2025
+[2025-02-17 18:52:32] HTML content generated successfully.
+[2025-02-17 18:52:32] PDF generated successfully: BL-17022025-184029.pdf
+[2025-02-17 18:52:55] Starting PDF generation...
+[2025-02-17 18:52:55] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-17 18:52:55] Transaction IDs: 0,31
+[2025-02-17 18:52:55] Existing BL found: BL-17022025-184029, Date: 17/02/2025
+[2025-02-17 18:52:55] HTML content generated successfully.
+[2025-02-17 18:52:55] PDF generated successfully: BL-17022025-184029.pdf
+[2025-02-18 15:24:57] Starting PDF generation...
+[2025-02-18 15:24:57] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-18 15:24:57] Transaction IDs: 0,31,30,29
+[2025-02-18 15:24:57] New BL created: BL-18022025-152457
+[2025-02-18 15:24:57] HTML content generated successfully.
+[2025-02-18 15:24:58] PDF generated successfully: BL-18022025-152457.pdf
+[2025-02-18 21:12:12] Starting PDF generation...
+[2025-02-18 21:12:12] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-18 21:12:12] Transaction IDs: 0,31,30,29
+[2025-02-18 21:12:12] Existing BL found: BL-18022025-152457, Date: 18/02/2025
+[2025-02-18 21:12:12] HTML content generated successfully.
+[2025-02-18 21:12:12] PDF generated successfully: BL-18022025-152457.pdf
+[2025-02-18 21:12:59] Starting PDF generation...
+[2025-02-18 21:12:59] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-18 21:12:59] Transaction IDs: 0,32,31,30,29,28,27
+[2025-02-18 21:12:59] New BL created: BL-18022025-211259
+[2025-02-18 21:12:59] HTML content generated successfully.
+[2025-02-18 21:12:59] PDF generated successfully: BL-18022025-211259.pdf
+[2025-02-18 21:19:24] Starting PDF generation...
+[2025-02-18 21:19:24] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-18 21:19:24] Transaction IDs: 0,32,31,30,29,28,27
+[2025-02-18 21:19:24] Existing BL found: BL-18022025-211259, Date: 18/02/2025
+[2025-02-18 21:19:24] HTML content generated successfully.
+[2025-02-18 21:19:24] PDF generated successfully: BL-18022025-211259.pdf
+[2025-02-18 21:27:14] Starting PDF generation...
+[2025-02-18 21:27:14] Client ID: 1, Client Name: Hassan Bengmah
+[2025-02-18 21:27:14] Transaction IDs: 0,33
+[2025-02-18 21:27:14] New BL created: BL-18022025-212714
+[2025-02-18 21:27:14] HTML content generated successfully.
+[2025-02-18 21:27:14] PDF generated successfully: BL-18022025-212714.pdf
+[2025-02-18 22:52:40] Starting PDF generation...
+[2025-02-18 22:52:40] Client ID: 47, Client Name: Mohamed Chakri
+[2025-02-18 22:52:40] Transaction IDs: 0,33
+[2025-02-18 22:52:40] New BL created: BL-18022025-225240
+[2025-02-18 22:52:40] HTML content generated successfully.
+[2025-02-18 22:52:40] PDF generated successfully: BL-18022025-225240.pdf
+[2025-02-19 12:34:00] Starting PDF generation...
+[2025-02-19 12:34:00] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-19 12:34:00] Transaction IDs: 0,32,31,30,29,28,27
+[2025-02-19 12:34:00] Existing BL found: BL-18022025-211259, Date: 18/02/2025
+[2025-02-19 12:34:00] HTML content generated successfully.
+[2025-02-19 12:34:01] PDF generated successfully: BL-18022025-211259.pdf
+[2025-02-19 12:34:38] Starting PDF generation...
+[2025-02-19 12:34:38] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-19 12:34:38] Transaction IDs: 0,34,31,30
+[2025-02-19 12:34:38] New BL created: BL-19022025-123438
+[2025-02-19 12:34:38] HTML content generated successfully.
+[2025-02-19 12:34:38] PDF generated successfully: BL-19022025-123438.pdf
+[2025-02-19 12:34:41] Starting PDF generation...
+[2025-02-19 12:34:41] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-19 12:34:41] Transaction IDs: 0,34,31,30
+[2025-02-19 12:34:41] Existing BL found: BL-19022025-123438, Date: 19/02/2025
+[2025-02-19 12:34:41] HTML content generated successfully.
+[2025-02-19 12:34:41] PDF generated successfully: BL-19022025-123438.pdf
+[2025-02-19 12:48:11] Starting PDF generation...
+[2025-02-19 12:48:11] Client ID: 1, Client Name: Hassan Bengmah
+[2025-02-19 12:48:11] Transaction IDs: 0,33
+[2025-02-19 12:48:11] Existing BL found: BL-18022025-212714, Date: 18/02/2025
+[2025-02-19 12:48:11] HTML content generated successfully.
+[2025-02-19 12:48:11] PDF generated successfully: BL-18022025-212714.pdf
+[2025-02-19 13:31:03] Starting PDF generation...
+[2025-02-19 13:31:03] Client ID: 1, Client Name: Hassan Bengmah
+[2025-02-19 13:31:03] Transaction IDs: 0,34,31,30
+[2025-02-19 13:31:03] Existing BL found: BL-19022025-123438, Date: 19/02/2025
+[2025-02-19 13:31:03] HTML content generated successfully.
+[2025-02-19 13:31:03] PDF generated successfully: BL-19022025-123438.pdf
+[2025-02-19 13:31:20] Starting PDF generation...
+[2025-02-19 13:31:20] Client ID: 1, Client Name: Hassan Bengmah
+[2025-02-19 13:31:20] Transaction IDs: 0,34,31,30
+[2025-02-19 13:31:20] Existing BL found: BL-19022025-123438, Date: 19/02/2025
+[2025-02-19 13:31:20] HTML content generated successfully.
+[2025-02-19 13:31:20] PDF generated successfully: BL-19022025-123438.pdf
+[2025-02-19 13:31:39] Starting PDF generation...
+[2025-02-19 13:31:39] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-19 13:31:39] Transaction IDs: 0,34,31,30
+[2025-02-19 13:31:39] Existing BL found: BL-19022025-123438, Date: 19/02/2025
+[2025-02-19 13:31:39] HTML content generated successfully.
+[2025-02-19 13:31:39] PDF generated successfully: BL-19022025-123438.pdf
+[2025-02-19 13:32:20] Starting PDF generation...
+[2025-02-19 13:32:20] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-19 13:32:20] Transaction IDs: 0,29,28,27
+[2025-02-19 13:32:20] New BL created: BL-19022025-133220
+[2025-02-19 13:32:20] HTML content generated successfully.
+[2025-02-19 13:32:20] PDF generated successfully: BL-19022025-133220.pdf
+[2025-02-19 17:43:59] Starting PDF generation...
+[2025-02-19 17:43:59] Client ID: 1, Client Name: Hassan Bengmah
+[2025-02-19 17:43:59] Transaction IDs: 0,29,28,27
+[2025-02-19 17:43:59] Existing BL found: BL-19022025-133220, Date: 19/02/2025
+[2025-02-19 17:43:59] HTML content generated successfully.
+[2025-02-19 17:43:59] PDF generated successfully: BL-19022025-133220.pdf
+[2025-02-20 12:18:53] Starting PDF generation...
+[2025-02-20 12:18:53] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-20 12:18:53] Transaction IDs: 0,35
+[2025-02-20 12:18:53] New BL created: BL-20022025-121853
+[2025-02-20 12:18:53] HTML content generated successfully.
+[2025-02-20 12:18:53] PDF generated successfully: BL-20022025-121853.pdf
+[2025-02-20 12:22:57] Starting PDF generation...
+[2025-02-20 12:22:57] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-20 12:22:57] Transaction IDs: 0,36
+[2025-02-20 12:22:57] New BL created: BL-20022025-122257
+[2025-02-20 12:22:57] HTML content generated successfully.
+[2025-02-20 12:22:58] PDF generated successfully: BL-20022025-122257.pdf
+[2025-02-20 16:13:31] Starting PDF generation...
+[2025-02-20 16:13:31] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-20 16:13:31] Transaction IDs: 0,35
+[2025-02-20 16:13:31] Existing BL found: BL-20022025-121853, Date: 20/02/2025
+[2025-02-20 16:13:31] HTML content generated successfully.
+[2025-02-20 16:13:31] PDF generated successfully: BL-20022025-121853.pdf
+[2025-02-23 19:29:58] Starting PDF generation...
+[2025-02-23 19:29:58] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-23 19:29:58] Transaction IDs: 0,35
+[2025-02-23 19:29:58] Existing BL found: BL-20022025-121853, Date: 20/02/2025
+[2025-02-23 19:29:58] HTML content generated successfully.
+[2025-02-23 19:29:58] PDF generated successfully: BL-20022025-121853.pdf
+[2025-02-23 19:30:06] Starting PDF generation...
+[2025-02-23 19:30:06] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-23 19:30:06] Transaction IDs: 0,33
+[2025-02-23 19:30:06] Existing BL found: BL-18022025-225240, Date: 18/02/2025
+[2025-02-23 19:30:06] HTML content generated successfully.
+[2025-02-23 19:30:06] PDF generated successfully: BL-18022025-225240.pdf
+[2025-02-23 19:30:12] Starting PDF generation...
+[2025-02-23 19:30:12] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-23 19:30:12] Transaction IDs: 0,36
+[2025-02-23 19:30:12] Existing BL found: BL-20022025-122257, Date: 20/02/2025
+[2025-02-23 19:30:12] HTML content generated successfully.
+[2025-02-23 19:30:12] PDF generated successfully: BL-20022025-122257.pdf
+[2025-02-24 01:44:05] Starting PDF generation...
+[2025-02-24 01:44:05] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-24 01:44:05] Transaction IDs: 0,43,40,39,38,37,34,31,29,28,27
+[2025-02-24 01:44:05] New BL created: BL-24022025-014405
+[2025-02-24 01:44:05] HTML content generated successfully.
+[2025-02-24 01:44:05] PDF generated successfully: BL-24022025-014405.pdf
+[2025-02-24 15:45:24] Starting PDF generation...
+[2025-02-24 15:45:24] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-24 15:45:24] Transaction IDs: 0,43,40,39,38,37,34,31,29,28,27
+[2025-02-24 15:45:24] Existing BL found: BL-24022025-014405, Date: 24/02/2025
+[2025-02-24 15:45:24] HTML content generated successfully.
+[2025-02-24 15:45:24] PDF generated successfully: BL-24022025-014405.pdf
+[2025-02-25 13:09:40] Starting PDF generation...
+[2025-02-25 13:09:40] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-25 13:09:40] Transaction IDs: 0,44
+[2025-02-25 13:09:40] New BL created: BL-25022025-130940
+[2025-02-25 13:09:40] HTML content generated successfully.
+[2025-02-25 13:09:41] PDF generated successfully: BL-25022025-130940.pdf
+[2025-02-25 13:09:56] Starting PDF generation...
+[2025-02-25 13:09:56] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-25 13:09:56] Transaction IDs: 0,44
+[2025-02-25 13:09:56] Existing BL found: BL-25022025-130940, Date: 25/02/2025
+[2025-02-25 13:09:56] HTML content generated successfully.
+[2025-02-25 13:09:56] PDF generated successfully: BL-25022025-130940.pdf
+[2025-02-25 13:10:35] Starting PDF generation...
+[2025-02-25 13:10:35] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 13:10:35] Transaction IDs: 0,44
+[2025-02-25 13:10:35] New BL created: BL-25022025-131035
+[2025-02-25 13:10:35] HTML content generated successfully.
+[2025-02-25 13:10:36] PDF generated successfully: BL-25022025-131035.pdf
+[2025-02-25 13:11:02] Starting PDF generation...
+[2025-02-25 13:11:02] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 13:11:02] Transaction IDs: 0,44
+[2025-02-25 13:11:02] Existing BL found: BL-25022025-131035, Date: 25/02/2025
+[2025-02-25 13:11:02] HTML content generated successfully.
+[2025-02-25 13:11:02] PDF generated successfully: BL-25022025-131035.pdf
+[2025-02-25 17:43:04] Starting PDF generation...
+[2025-02-25 17:43:04] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 17:43:04] Transaction IDs: 0,44
+[2025-02-25 17:43:04] Existing BL found: BL-25022025-131035, Date: 25/02/2025
+[2025-02-25 17:43:04] HTML content generated successfully.
+[2025-02-25 17:43:04] PDF generated successfully: BL-25022025-131035.pdf
+[2025-02-25 17:45:13] Starting PDF generation...
+[2025-02-25 17:45:13] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 17:45:13] Transaction IDs: 0,44
+[2025-02-25 17:45:13] Existing BL found: BL-25022025-130940, Date: 25/02/2025
+[2025-02-25 17:45:13] HTML content generated successfully.
+[2025-02-25 17:45:13] PDF generated successfully: BL-25022025-130940.pdf
+[2025-02-25 17:54:03] Starting PDF generation...
+[2025-02-25 17:54:03] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 17:54:03] Transaction IDs: 0,44
+[2025-02-25 17:54:03] Existing BL found: BL-25022025-131035, Date: 25/02/2025
+[2025-02-25 17:56:22] Starting PDF generation...
+[2025-02-25 17:56:22] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 17:56:22] Transaction IDs: 0,44
+[2025-02-25 17:56:22] Existing BL found: BL-25022025-131035, Date: 25/02/2025
+[2025-02-25 17:59:17] Starting PDF generation...
+[2025-02-25 17:59:17] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 17:59:17] Transaction IDs: 0,44
+[2025-02-25 17:59:17] Existing BL found: BL-25022025-131035, Date: 25/02/2025
+[2025-02-25 18:05:26] Starting PDF generation...
+[2025-02-25 18:05:26] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 18:05:26] Transaction IDs: 0,41
+[2025-02-25 18:05:26] New BL created: BL-25022025-180526
+[2025-02-25 18:06:41] Starting PDF generation...
+[2025-02-25 18:06:41] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 18:06:41] Transaction IDs: 0,44
+[2025-02-25 18:06:41] Existing BL found: BL-25022025-131035, Date: 25/02/2025
+[2025-02-25 18:18:17] Starting PDF generation...
+[2025-02-25 18:18:17] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 18:18:17] Transaction IDs: 0,41
+[2025-02-25 18:18:17] Existing BL found: BL-25022025-180526, Date: 25/02/2025
+[2025-02-25 22:25:37] Starting PDF generation...
+[2025-02-25 22:25:37] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-25 22:25:37] Transaction IDs: 0,44
+[2025-02-25 22:25:37] Existing BL found: BL-25022025-130940, Date: 25/02/2025
+[2025-02-25 22:25:58] Starting PDF generation...
+[2025-02-25 22:25:58] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-25 22:25:58] Transaction IDs: 0,44
+[2025-02-25 22:25:58] Existing BL found: BL-25022025-130940, Date: 25/02/2025
+[2025-02-25 22:27:16] Starting PDF generation...
+[2025-02-25 22:27:16] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 22:27:16] Transaction IDs: 0,41
+[2025-02-25 22:27:16] Existing BL found: BL-25022025-180526, Date: 25/02/2025
+[2025-02-25 22:35:07] Starting PDF generation...
+[2025-02-25 22:35:07] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-25 22:35:07] Transaction IDs: 0,41
+[2025-02-25 22:35:07] Existing BL found: BL-25022025-180526, Date: 25/02/2025
+[2025-02-26 16:16:10] Starting PDF generation...
+[2025-02-26 16:16:10] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-26 16:16:10] Transaction IDs: 0,44
+[2025-02-26 16:16:10] Existing BL found: BL-25022025-130940, Date: 25/02/2025
+[2025-02-26 16:16:55] Starting PDF generation...
+[2025-02-26 16:16:55] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-26 16:16:55] Transaction IDs: 0,43,40,39,38,37,34,31,29,28,27
+[2025-02-26 16:16:55] Existing BL found: BL-24022025-014405, Date: 24/02/2025
+[2025-02-26 16:17:47] Starting PDF generation...
+[2025-02-26 16:17:47] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-26 16:17:47] Transaction IDs: 0,43,40,39,38,37,34,31,29,28,27
+[2025-02-26 16:17:47] Existing BL found: BL-24022025-014405, Date: 24/02/2025
+[2025-02-26 20:40:49] Starting PDF generation...
+[2025-02-26 20:40:49] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-26 20:40:49] Transaction IDs: 0,31
+[2025-02-26 20:40:49] Existing BL found: BL-17022025-184029, Date: 17/02/2025
+[2025-02-26 21:44:34] Starting PDF generation...
+[2025-02-26 21:44:34] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-26 21:44:34] Transaction IDs: 0,48
+[2025-02-26 21:44:34] New BL created: BL-26022025-214434
+[2025-02-27 13:09:29] Starting PDF generation...
+[2025-02-27 13:09:29] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-27 13:09:29] Transaction IDs: 0,47,46,39,38
+[2025-02-27 13:09:29] New BL created: BL-27022025-130929
+[2025-02-27 13:10:23] Starting PDF generation...
+[2025-02-27 13:10:23] Client ID: 17, Client Name: Hassan Bengmah
+[2025-02-27 13:10:23] Transaction IDs: 0,47,39,38,37,34
+[2025-02-27 13:10:23] New BL created: BL-27022025-131023
+[2025-02-27 19:20:57] Starting PDF generation...
+[2025-02-27 19:20:57] Client ID: 51, Client Name: saad
+[2025-02-27 19:20:57] Transaction IDs: 0,49
+[2025-02-27 19:20:57] New BL created: BL-27022025-192057
+[2025-02-27 22:05:52] Starting PDF generation...
+[2025-02-27 22:05:52] Client ID: 51, Client Name: saad
+[2025-02-27 22:05:52] Transaction IDs: 0,49
+[2025-02-27 22:05:52] Existing BL found: BL-27022025-192057, Date: 27/02/2025
+[2025-02-27 22:08:29] Starting PDF generation...
+[2025-02-27 22:08:29] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-27 22:08:29] Transaction IDs: 0,49
+[2025-02-27 22:08:29] Existing BL found: BL-27022025-192057, Date: 27/02/2025
+[2025-02-27 22:23:46] Starting PDF generation...
+[2025-02-27 22:23:46] Client ID: 51, Client Name: saad
+[2025-02-27 22:23:46] Transaction IDs: 0,50
+[2025-02-27 22:23:46] New BL created: BL-27022025-222346
+[2025-02-28 08:54:03] Starting PDF generation...
+[2025-02-28 08:54:03] Client ID: 51, Client Name: saad
+[2025-02-28 08:54:03] Transaction IDs: 0,50
+[2025-02-28 08:54:03] Existing BL found: BL-27022025-222346, Date: 27/02/2025
+[2025-02-28 14:15:04] Starting PDF generation...
+[2025-02-28 14:15:04] Client ID: 51, Client Name: saad
+[2025-02-28 14:15:04] Transaction IDs: 0,50
+[2025-02-28 14:15:04] Existing BL found: BL-27022025-222346, Date: 27/02/2025
+[2025-02-28 14:24:35] Starting PDF generation...
+[2025-02-28 14:24:35] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-02-28 14:24:35] Transaction IDs: 0,54
+[2025-02-28 14:24:35] New BL created: BL-28022025-142435
+[2025-02-28 15:15:08] Starting PDF generation...
+[2025-02-28 15:15:08] Client ID: 51, Client Name: saad
+[2025-02-28 15:15:08] Transaction IDs: 0,50
+[2025-02-28 15:15:08] Existing BL found: BL-27022025-222346, Date: 27/02/2025
+[2025-02-28 15:16:23] Starting PDF generation...
+[2025-02-28 15:16:23] Client ID: 51, Client Name: saad
+[2025-02-28 15:16:23] Transaction IDs: 0,50
+[2025-02-28 15:16:23] Existing BL found: BL-27022025-222346, Date: 27/02/2025
+[2025-03-01 22:24:03] Starting PDF generation...
+[2025-03-01 22:24:03] Client ID: 52, Client Name: Abdellhak
+[2025-03-01 22:24:03] Transaction IDs: 0,54
+[2025-03-01 22:24:03] Existing BL found: BL-28022025-142435, Date: 28/02/2025
+[2025-03-02 00:13:09] Starting PDF generation...
+[2025-03-02 00:13:09] Client ID: 1, Client Name: ORIZONE EXPRESS
+[2025-03-02 00:13:09] Transaction IDs: 0,62
+[2025-03-02 00:13:09] New BL created: BL-02032025-001309
+[2025-03-02 01:16:00] Starting PDF generation...
+[2025-03-02 01:16:00] Client ID: 51, Client Name: saad
+[2025-03-02 01:16:00] Transaction IDs: 0,62
+[2025-03-02 01:16:00] Existing BL found: BL-02032025-001309, Date: 02/03/2025

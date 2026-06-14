@@ -279,7 +279,7 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 
 			if($_POST['action'] == "addcity"){
 				if($_POST['id'] == "0"){
-					$req = $bdd->prepare("INSERT INTO cities VALUES('0','".sanitize_vars($_POST['city'])."','1')");
+					$req = $bdd->prepare("INSERT INTO cities (id, city, trash) VALUES('0','".sanitize_vars($_POST['city'])."','1')");
 					$req->execute();
 				}
 				else{
@@ -2002,27 +2002,57 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
             if ($_POST['action'] == "addcommand") {
                 try {
                     if ($_POST['id'] == "0") {
-                        // Generate command code
+                     
                         $rand = '';
-                        if (!empty($_POST['code'])) {
-                            $stmt = $bdd->prepare("SELECT fullname FROM users WHERE id = :client AND trash = '1'");
-                            $stmt->bindValue(':client', $_POST['client']);
-                            $stmt->execute();
-                            $row = $stmt->fetch();
-                            $rand = strtoupper(substr($row['fullname'], 0, 5)) . "-" . $_POST['code'];
-                        } else {
-                            do {
-                                $rand = $settings['cmdprefix'] . '-' . gmdate('dmY') . '-' . random();
-                                $stmt = $bdd->prepare("SELECT id FROM commands WHERE code = :code");
-                                $stmt->bindValue(':code', $rand);
-                                $stmt->execute();
-                            } while ($stmt->rowCount() != 0);
-                        }
+                        
+//                         if (!empty($_POST['code'])) {
+//     $city = strtoupper(trim($_POST['city'] ?? ''));
 
-                        if ($_POST['change'] == "1") {
-                            $rand = "CHANGE-" . $rand;
-                        }
+//     // Get city code
+//     $cityCode = $specialCases[$city] ?? substr($city, 0, 4);
 
+//     // Generate the code with current time (HHMMSS format)
+//     $rand = $cityCode . "-ORZ-" . $_POST['code'];
+    // error_log("here is the random code $rand, AND $city ");
+// } else {
+//     do {
+//          $city = strtoupper(trim($_POST['city'] ?? ''));
+
+//     // Get city code
+//     $cityCode = $specialCases[$city] ?? substr($city, 0, 4);
+//         // Generate code with date and time
+//         $rand = $cityCode . $settings['cmdprefix'] . '-' . gmdate('dmY-His') . '-' . random();
+//         error_log("here is the random in do else $rand ");
+        
+//         $stmt = $bdd->prepare("SELECT id FROM commands WHERE code = :code");
+//         $stmt->bindValue(':code', $rand);
+//         $stmt->execute();
+//     } while ($stmt->rowCount() != 0);
+// }
+
+// // If change is requested, prepend "CHANGE-"
+// if ($_POST['change'] == "1") {
+//     $rand = "CHANGE-" . $rand;
+
+$city = strtoupper(trim($_POST['city'] ?? ''));
+
+$cityCode = $specialCases[$city] ?? substr($city, 0, 4);
+
+do {
+    
+     $timestamp = gmdate('ymdH');
+    $rand = $cityCode  . '-' .$settings['cmdprefix'] . '-' . $timestamp;
+    // error_log("Generated random code: $rand");
+    
+    $stmt = $bdd->prepare("SELECT id FROM commands WHERE code = :code");
+    $stmt->bindValue(':code', $rand);
+    $stmt->execute();
+} while ($stmt->rowCount() != 0);
+
+// If change is requested, prepend "CHANGE-"
+if ($_POST['change'] == "1") {
+    $rand = "CHANGE-" . $rand;
+}
                         // Prepare note
                         $note = "";
                         if (!empty($_POST['note'])) {
@@ -2031,6 +2061,7 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 
                         // Insert with ALL columns explicitly defined
                         $req = $bdd->prepare("INSERT INTO commands (
+                         deliverymethod,
                 id,
                 code,
                 product,
@@ -2059,8 +2090,10 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
                 openpackage,
                 dateadd,
                 dateupdate,
-                trash
+                trash, 
+                tarifs
             ) VALUES (
+                  :deliverymethod,
                 '0',
                 :code,
                 :product,
@@ -2089,12 +2122,14 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
                 :openpackage,
                 :dateadd,
                 :dateupdate,
-                '1'
+                '1',
+                :tarifs
             )");
 
                         $currentTime = time();
 
                         // Bind all parameters
+                           $req->bindValue(':deliverymethod', $_POST['deliverymethod']);
                         $req->bindValue(':code', $rand);
                         $req->bindValue(':product', sanitize_vars(substr($_POST['product'], 1)));
                         $req->bindValue(':qty', sanitize_vars(substr($_POST['qty'], 1)));
@@ -2111,6 +2146,7 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
                         $req->bindValue(':openpackage', sanitize_vars($_POST['openpackage']));
                         $req->bindValue(':dateadd', $currentTime);
                         $req->bindValue(':dateupdate', $currentTime);
+                         $req->bindValue(':tarifs', $_POST['tarifs']);
                         $req->execute();
 
                         // Insert command history
@@ -2398,6 +2434,8 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 						<td>Produits</td>
 						<td>Prix <i class="fa fa-sort" data-sort="price"></i></td>
 						<td>Etat</td>
+						 <td>Mode de livraison</td>
+						  <td>tarifs</td>
 						<td>Note</td>
 						<td>Date <i class="fa fa-sort" data-sort="dateadd"></i></td>
 						<?php
@@ -2509,6 +2547,21 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 						$row1 = $back1->fetch();
 						?>
 						<td><span style="display:inline-block;padding:2px 5px;font-weight:500;background:<?php echo $row1['color'];?>;color:#FFFFFF;border-radius:5px;cursor:pointer;"><?php echo $row['state'];?></span></td>
+						 <td><span> <?php
+                                $deliveryColor = "";
+                                if ($row['deliverymethod'] == "same_day") {
+                                    $deliveryColor = "background: yellow; color: black;";
+                                } elseif ($row['deliverymethod'] == "normal") {
+                                    $deliveryColor = "background: green; color: white;";
+                                } elseif ($row['deliverymethod'] == "urgent") {
+                                    $deliveryColor = "background: red; color: white;";
+                                }
+                                ?>
+                                <span style="display:inline-block; padding: 2px 5px; font-weight: 500; border-radius: 5px; <?php echo $deliveryColor; ?>">
+        <?php echo $row['deliverymethod']; ?>
+    </span>
+                            </span></td>
+                               <td><span><?php echo $row['tarifs'];?></span></td>
 						<td><span><?php echo $row['note'];?></span></td>
 						<td><span><?php echo ($row['dateadd']!=""?gmdate("d/m/Y H:i",$row['dateadd']+3600):"&mdash;");?></span></td>
 						<?php

@@ -75,6 +75,7 @@ $back = $bdd->query("SELECT DISTINCT code,dlm,client,product,qty,phone,city,pric
 				</tr>
 				<?php
 				$j = 1;
+				      $tarifs = 0;
 				$price = 0;
 				$fees = 0;
 				$package = 0;
@@ -152,6 +153,7 @@ $back = $bdd->query("SELECT DISTINCT code,dlm,client,product,qty,phone,city,pric
 				</tr>
 					<?php
 					if($fd['state'] == "Livré"){
+					       $tarifs += $fd['tarifs'];
 						$price += $fd['price'];
 						$fees += $row1['deliveredfees']+$fd['extrafees'];
 						if($facture['client'] != "0"){
@@ -174,16 +176,21 @@ $back = $bdd->query("SELECT DISTINCT code,dlm,client,product,qty,phone,city,pric
 					<td style="width:105px;padding:4px;border:1px solid #000000;"><?php echo $price;?> <?php echo $settings['currency'];?></td>
 				</tr>
 				<tr>
-					<td style="padding:4px;border:1px solid #000000;">Frais</td>
+					<td style="padding:4px;border:1px solid #000000;">frais de livraison</td>
 					<td style="padding:4px;border:1px solid #000000;"><?php echo $fees;?> <?php echo $settings['currency'];?></td>
 				</tr>
 				<?php
 				if($facture['client'] != "0"){
 					?>
+					 <tr>
+					<td style="padding:4px;border:1px solid #000000;">Fragile</td>
+					<td style="padding:4px;border:1px solid #000000;"><?php echo $tarifs;?> <?php echo $settings['currency'];?></td>
+				</tr>
 				<tr>
 					<td style="padding:4px;border:1px solid #000000;">Emballage</td>
 					<td style="padding:4px;border:1px solid #000000;"><?php echo $package;?> <?php echo $settings['currency'];?></td>
 				</tr>
+				     
 					<?php
 				}
 				?>
@@ -211,7 +218,7 @@ $back = $bdd->query("SELECT DISTINCT code,dlm,client,product,qty,phone,city,pric
 </html>
 <?php
 $content = ob_get_clean();
-$mpdf = new \mPDF();
+$mpdf = new \Mpdf\Mpdf();
 $mpdf->autoScriptToLang = true;
 $mpdf->autoLangToFont = true;
 $mpdf->WriteHTML($content);

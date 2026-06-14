@@ -3,7 +3,6 @@ session_start();
 include("config.php");
 require_once __DIR__ . '/vendor/autoload.php';
 
-
 $bdd = $GLOBALS['bdd'];
 
 try {
@@ -79,7 +78,7 @@ try {
             <tr>
                 <td style="width: 50%; border: none;">
                     <?php
-                    $logo = "images/logo.png";
+                    $logo = "images/Logo.png";
                     if (!empty($settings['logo'])) {
                         $logo = "uploads/" . htmlspecialchars($settings['logo']);
                     }
@@ -140,15 +139,16 @@ try {
     </html>
     <?php
     $content = ob_get_clean();
-//   $mpdf = new mPDF()
+
+    // Debug: Check if content is empty
+    if (empty($content)) {
+        error_log('Content is empty /////');
+    } else {
+        error_log('Content is NOT empty /////');
+    }
+
     // Generate PDF
-//    $mpdf = new Mpdf ([
-//        'autoScriptToLang' => true,
-//        'autoLangToFont' => true
-//    ]);
-
-    $mpdf = new Mpdf\Mpdf(['autoScriptToLang' => true,'autoLangToFont' => true]);
-
+    $mpdf = new Mpdf\Mpdf(['autoScriptToLang' => true, 'autoLangToFont' => true]);
     $mpdf->WriteHTML($content);
     $mpdf->Output($bl . '.pdf', 'D');
 

@@ -3092,7 +3092,8 @@ $("#commandsform select[name='client']").change(function(){
 });
 
 $(".lx-new-command").on("click",function(){
-	// $("#commandsform select[name='client']").val("");
+		$("#commandsform input[name='tarifs']").val("");
+	 $("#commandsform select[name='deliverymethod']").val("");
 	$("#commandsform select[name='client']").trigger("change");
 	$("#commandsform input[name='code']").val("");
 	$("#commandsform input[name='fullname']").val("");
@@ -3135,6 +3136,8 @@ $("body").delegate(".lx-edit-command","click",function(){
 	$("#commandsform select[name='city']").val($(this).attr("data-city"));
 	$("#commandsform input[name='address']").val($(this).attr("data-address"));
 	$("#commandsform input[name='fromstock']").prop("checked",$(this).attr("data-fromstock"));
+	$("#commandsform select[name='deliverymethod']").val($(this).attr("data-deliverymethod"));
+	$("#commandsform input[name='tarifs']").val($(this).attr("data-tarifs"));
 	if($(this).attr("data-fromstock") == true){
 		$(".fromstock").css("display","block");
 		var stocks = $(this).attr("data-product").split(",");
@@ -3228,6 +3231,7 @@ $("#commandsform .lx-submit a").on("click",function(){
 			type : 'post',
 			data : {
 				id : $("#commandsform input[name='id']").val(),
+                deliverymethod : $("#commandsform select[name='deliverymethod']").val(),
 				code : $("#commandsform input[name='code']").val(),
 				client : $("#commandsform select[name='client']").val(),
 				clientname : $("#commandsform input[name='clientname']").val(),
@@ -3245,6 +3249,7 @@ $("#commandsform .lx-submit a").on("click",function(){
 				note : $("#commandsform textarea[name='note']").val(),
 				change : ($("#commandsform input[name='change']").prop("checked") === true)?"1":"0",
 				openpackage : ($("#commandsform input[name='openpackage']").prop("checked") === true)?"1":"0",
+				tarifs: $("#commandsform input[name='tarifs']").val(),
 				action : 'addcommand'
 			},
 			success : function(response){
@@ -3555,6 +3560,8 @@ function loadCommands(state){
 			state : state,
 			keyword : $("#keyword").val(),
 			codes : $("#codes").val(),
+				deliverymethod: $("#commandsform select[name='deliverymethod']").val(),
+			tarif : $("#tarifs").val(),
 			client : $("#clients").val(),
 			dlm : $("#dlms").val(),
 			sansdlm : $("#sansdlm").val(),

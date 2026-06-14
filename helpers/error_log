@@ -1,0 +1,35 @@
+[22-Feb-2025 23:49:20 UTC] PHP Warning:  include(config.php): Failed to open stream: No such file or directory in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:49:20 UTC] PHP Warning:  include(): Failed opening 'config.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:49:20 UTC] PHP Warning:  Undefined global variable $bdd in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 3
+[22-Feb-2025 23:49:20 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/orizor8g/public_html/dashboard/helpers/get_cities.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 17
+[22-Feb-2025 23:50:56 UTC] PHP Warning:  include(config.php): Failed to open stream: No such file or directory in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:50:56 UTC] PHP Warning:  include(): Failed opening 'config.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:50:56 UTC] PHP Warning:  Undefined global variable $bdd in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 3
+[22-Feb-2025 23:50:56 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/orizor8g/public_html/dashboard/helpers/get_cities.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 17
+[22-Feb-2025 23:53:50 UTC] PHP Warning:  include(config.php): Failed to open stream: No such file or directory in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:53:50 UTC] PHP Warning:  include(): Failed opening 'config.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:53:50 UTC] PHP Warning:  Undefined global variable $bdd in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 3
+[22-Feb-2025 23:53:50 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/orizor8g/public_html/dashboard/helpers/get_cities.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 17
+[22-Feb-2025 23:57:36 UTC] PHP Warning:  include(config.php): Failed to open stream: No such file or directory in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:57:36 UTC] PHP Warning:  include(): Failed opening 'config.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:57:36 UTC] PHP Warning:  Undefined global variable $bdd in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 3
+[22-Feb-2025 23:57:36 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/orizor8g/public_html/dashboard/helpers/get_cities.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 17
+[22-Feb-2025 23:58:13 UTC] PHP Warning:  include(config.php): Failed to open stream: No such file or directory in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:58:13 UTC] PHP Warning:  include(): Failed opening 'config.php' for inclusion (include_path='.:/opt/alt/php82/usr/share/pear:/opt/alt/php82/usr/share/php:/usr/share/pear:/usr/share/php') in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 2
+[22-Feb-2025 23:58:13 UTC] PHP Warning:  Undefined global variable $bdd in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 3
+[22-Feb-2025 23:58:13 UTC] PHP Fatal error:  Uncaught Error: Call to a member function query() on null in /home/orizor8g/public_html/dashboard/helpers/get_cities.php:17
+Stack trace:
+#0 {main}
+  thrown in /home/orizor8g/public_html/dashboard/helpers/get_cities.php on line 17

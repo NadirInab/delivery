@@ -252,14 +252,24 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 												<label><span>Téléphone Vendeur: </span><input type="text" name="clientphone" /></label>
 											</div>
 										</div>
+										 <div class="lx-textfield lx-g1 lx-pb-0">
+                                            <label><span>Mode de livraison:</spa>
+                                                <select name="deliverymethod" id="deliverymethod" data-isnotempty="" data-message="Choose a delivery method!">
+                                                    <option value="">Choose a delivery method</option>
+                                                    <option value="normal" >Normal</option>
+                                                    <option value="same_day">Same Day</option>
+                                                    <option value="urgent">Urgent</option>
+                                                </select>
+                                            </label>
+                                        </div>
 										<div class="lx-clear-fix"></div>
-										<div class="lx-textfield lx-g3 lx-pb-0">
-											<label><span>Code d'envoi: </span><input type="text" name="code" /></label>
-										</div>
-										<div class="lx-textfield lx-g3 lx-pb-0">
+										<!--<div class="lx-textfield lx-g3 lx-pb-0">-->
+										<!--	<label><span>Code d'envoi: </span><input type="text" name="code" /></label>-->
+										<!--</div>-->
+										<div class="lx-textfield lx-g2 lx-pb-0">
 											<label><span>Destinataire: </span><input type="text" name="fullname" data-isnotempty="" data-message="Saisissez un destinataire!!" /></label>
 										</div>
-										<div class="lx-textfield lx-g3 lx-pb-0">
+										<div class="lx-textfield lx-g2 lx-pb-0">
 											<label><span>Téléphone: </span><input type="text" name="phone" data-isphone="" data-message="Ex: 06xxxxxxxx, 07xxxxxxxx ..." /></label>
 										</div>
 										<div class="lx-clear-fix"></div>
@@ -280,18 +290,10 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 										</div>
 										<div class="lx-textfield lx-g1 lx-pb-0">
 											<label><span>Ville:</span>
-												<select name="city" class="todropdown" data-isnotempty="" data-message="Choisissez une ville!!">
-													<option value="">Choisissez une ville</option>
-													<?php
-													$back = $bdd->query("SELECT DISTINCT city FROM shippingfees ORDER BY city");
-													while($row = $back->fetch()){
-														?>
-													<option value="<?php echo $row['city'];?>"><?php echo $row['city'];?></option>
-														<?php 
-													}
-													?>
-												</select>
-											</label>
+                                                        <select name="city" id="city" class="todropdown" data-isnotempty="" data-message="Choose a city!">
+                                                        </select>
+                                                    </label>
+
 										</div>
 										<div class="lx-textfield lx-g1 lx-pb-0">
 											<label><span>Addresse: </span><input type="text" name="address" data-isnotempty="" data-message="Saisissez une adresse!!" /></label>
@@ -339,16 +341,26 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 										<div class="lx-textfield lx-g1 lx-pb-0">
 											<label><span>Prix: </span><input type="text" name="price" data-isnumber="" data-message="Saisissez un prix" /></label>
 										</div>	
-										<div class="lx-clear-fix"></div>
+										
+									<div>
+                                           <div class="lx-textfield lx-g1 lx-pb-0">
+                                               <label style="display: none;"><span>Tarif: </span> <input type="number" id="tarifs" name="tarifs" min="5" step="1" data-isphone="" data-message="" /></label>
+                                           </div>
+                                           <div class="lx-clear-fix"></div>
+                                           <div class="lx-textfield lx-g1 lx-pb-0">
+                                               <label> <input type="checkbox" id="fragile" /> Fragile <del class="checkmark"></del></label>
+                                           </div>
+                                       </div>
+                                        <div class="lx-clear-fix"></div>
 										<div class="lx-textfield lx-g1 lx-pb-0">
 											<label><span>Note: </span><textarea name="note" /></textarea></label>
 										</div>			
 										<div class="lx-clear-fix"></div>
-										<div class="lx-textfield lx-g1 lx-pb-0">
+										<div class="lx-textfield lx-g2 lx-pb-0">
 											<label><input type="checkbox" name="change" value="0" /> Change (S'il y a un colis a retourné)<del class="checkmark"></del></label>
 										</div>
-										<div class="lx-clear-fix"></div>
-										<div class="lx-textfield lx-g1 lx-pb-0">
+										<!--<div class="lx-clear-fix"></div>-->
+										<div class="lx-textfield lx-g2 lx-pb-0">
 											<label><input type="checkbox" name="openpackage" value="1" /> Permettre l'ouverture de colis par le client<del class="checkmark"></del></label>
 										</div>												
 										<div class="lx-clear-fix"></div>							
@@ -578,6 +590,47 @@ if(isset($_SESSION['id']) AND isset($_SESSION['fullname'])){
 		<script src="js/html5-qrcode.min.js"></script>
 		<script src="js/script.js"></script>
 		<script>
+		      document.getElementById('deliverymethod').addEventListener('change', function () {
+                const deliveryMethod = this.value;
+                const cityDropdown = document.getElementById('city');
+
+                cityDropdown.innerHTML = '<option value="">Choose a city</option>';
+
+                fetch('./helpers/get_cities.php?method=' + deliveryMethod)
+                    .then(response => response.json())
+                    .then(data => {
+                        // console.log('Fetched cities:', data);
+
+                        data.forEach(city => {
+                            const option = document.createElement('option');
+                            option.value = city;
+                            option.textContent = city;
+                            cityDropdown.appendChild(option);
+                        });
+
+
+                        cityDropdown.style.display = 'block';
+                        // setTimeout(() => {
+                        //     cityDropdown.style.display = 'block';
+                        // }, 10);
+                    })
+                    .catch(error => console.error('Error fetching cities:', error));
+            });
+            
+            
+               document.addEventListener('DOMContentLoaded', function () {
+                const tarifInput = document.getElementById('tarifs');
+                const setTarifCheckbox = document.getElementById('fragile');
+                console.log(tarifInput) ;
+
+                setTarifCheckbox.addEventListener('change', function () {
+                if (this.checked) {
+                tarifInput.value = 5;
+            }
+            });
+            });
+            
+            
 			function onScanSuccess(decodedText, decodedResult) {
 				// Handle on success condition with the decoded text or result.
 				console.log(`Scan result: ${decodedText}`, decodedResult);

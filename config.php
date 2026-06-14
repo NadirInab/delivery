@@ -2,9 +2,9 @@
 
 try {
     $GLOBALS['bdd'] = new PDO(
-        'mysql:host=localhost;port=3307;dbname=gliv1;charset=utf8',
-        'root',
-        'pwd',
+        'mysql:host=localhost;port=3306;dbname=orizor8g_gliv1;charset=utf8',
+        'orizor8g_orizone',
+        'rain@orizone',
         [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_PERSISTENT => true
@@ -13,6 +13,33 @@ try {
 } catch (Exception $e) {
     die('Database connection failed: ' . $e->getMessage());
 }
+
+
+// cities cases ;
+$specialCases = [
+    'AGADIR' => 'AGDR',
+    'CASABLANCA' => 'CASA',
+    'OUJDA' => 'OUJD',
+    'MARRAKECH' => 'MRRK',
+    'RABAT' => 'RABT',
+    'TANGER' => 'TANG',
+    'FES' => 'FEZ',
+    'MEKNES' => 'MEKN',
+    'KENITRA' => 'KENT',
+    'SAFI' => 'SAFI',
+    'EL JADIDA' => 'JDD',
+    'NADOR' => 'NADR',
+    'TETOUAN' => 'TETN',
+    'BERKANE' => 'BERK',
+    'ERRACHIDIA' => 'ERCH',
+    'OUARZAZATE' => 'OUAR',
+    'SETTAT' => 'SETT',
+    'KHOURIBGA' => 'KHOU',
+    'BENGUERIR' => 'BENG',
+    'TIZNIT' => 'TIZN'
+];
+
+
 
 function dumper($data)
 {
@@ -24,7 +51,24 @@ function dumper($data)
 }
 
 
+function generateQRCode($code, $width = 120, $height = 120) {
+  
+    $folder = "images/";
 
+   
+    if (!is_dir($folder)) {
+        mkdir($folder, 0755, true);
+    }
+
+   
+    $file_name = $folder . $code . ".png";
+
+
+    QRcode::png($code, $file_name);
+
+    // Display the QR code image with the specified width and height
+    echo "<img src='" . $file_name . "' width='" . $width . "' height='" . $height . "' alt='QR Code'>";
+}
 
 if(isset($_COOKIE['id'])){
 	$_SESSION['id'] = $_COOKIE['id'];

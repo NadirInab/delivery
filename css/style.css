@@ -14,7 +14,6 @@ body {
     justify-content: center;
     align-items: center;
     background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
-    overflow: hidden;
 }
 
 /* Container */
